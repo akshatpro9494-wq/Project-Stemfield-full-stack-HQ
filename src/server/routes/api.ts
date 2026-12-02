@@ -59,9 +59,8 @@ export function createApiRouter(
           companyApprovalMode: settings.companyApprovalMode,
           liveFormsEnabled: settings.liveFormsEnabled,
           firebaseConfigured: Boolean(fbConfig.projectId && fbConfig.firestoreDatabaseId),
-          persistenceMode: env.FIREBASE_SERVICE_ACCOUNT_JSON
-            ? 'firebase-admin-firestore'
-            : 'isolated-preview-repository',
+          publicDemoReadOnly: env.PUBLIC_DEMO_READ_ONLY,
+          persistenceMode: 'in-memory-preview-repository',
         },
         req.requestId!
       )
@@ -235,8 +234,8 @@ export function createApiRouter(
           {
             authenticated: false,
             staff: null,
-            demoLoginAvailable: env.APP_ENV !== 'production' && process.env.PUBLIC_DEMO_READ_ONLY !== 'true',
-            firstAdminProvisioningRequired: process.env.PUBLIC_DEMO_READ_ONLY !== 'true' && !repo.hasAnyActiveAdmin(),
+            demoLoginAvailable: env.APP_ENV !== 'production' && !env.PUBLIC_DEMO_READ_ONLY,
+            firstAdminProvisioningRequired: !env.PUBLIC_DEMO_READ_ONLY && !repo.hasAnyActiveAdmin(),
           },
           req.requestId!
         )
@@ -250,8 +249,8 @@ export function createApiRouter(
           {
             authenticated: false,
             staff: null,
-            demoLoginAvailable: env.APP_ENV !== 'production' && process.env.PUBLIC_DEMO_READ_ONLY !== 'true',
-            firstAdminProvisioningRequired: process.env.PUBLIC_DEMO_READ_ONLY !== 'true' && !repo.hasAnyActiveAdmin(),
+            demoLoginAvailable: env.APP_ENV !== 'production' && !env.PUBLIC_DEMO_READ_ONLY,
+            firstAdminProvisioningRequired: !env.PUBLIC_DEMO_READ_ONLY && !repo.hasAnyActiveAdmin(),
           },
           req.requestId!
         )
@@ -264,8 +263,8 @@ export function createApiRouter(
           authenticated: true,
           isDemoSession: payload.isDemoSession,
           staff,
-          demoLoginAvailable: env.APP_ENV !== 'production' && process.env.PUBLIC_DEMO_READ_ONLY !== 'true',
-          firstAdminProvisioningRequired: process.env.PUBLIC_DEMO_READ_ONLY !== 'true' && !repo.hasAnyActiveAdmin(),
+          demoLoginAvailable: env.APP_ENV !== 'production' && !env.PUBLIC_DEMO_READ_ONLY,
+          firstAdminProvisioningRequired: !env.PUBLIC_DEMO_READ_ONLY && !repo.hasAnyActiveAdmin(),
         },
         req.requestId!
       )

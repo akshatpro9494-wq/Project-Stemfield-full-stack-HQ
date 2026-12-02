@@ -23,6 +23,7 @@ export interface PublicSnapshot {
   settings: {
     companyApprovalMode: 'preview_concept' | 'approved_production';
     liveFormsEnabled: boolean;
+    publicDemoReadOnly?: boolean;
   };
 }
 
@@ -91,9 +92,9 @@ export function AppDataProvider({
   }, []);
 
   useEffect(() => {
-    void testFirestoreConnection();
+    if (!initialSnapshot.settings.publicDemoReadOnly) void testFirestoreConnection();
     void refreshAuthSession();
-  }, [refreshAuthSession]);
+  }, [refreshAuthSession, initialSnapshot.settings.publicDemoReadOnly]);
 
   return (
     <AppDataContext.Provider

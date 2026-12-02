@@ -12,3 +12,7 @@
 2. Add production staff Google accounts in `/admin/users` (Administrator only) and verify `LAST_ADMIN_PROTECTED` guard remains active.
 3. Deploy rules via `deploy_firebase` whenever `firestore.rules` changes.
 4. Set `BOT_PROTECTION_PROVIDER` (`turnstile` / `recaptcha`) and `SESSION_SECRET` (`>= 32` chars) before flipping `APP_ENV="production"` and `LIVE_FORMS_ENABLED="true"`.
+
+## Current implementation blocker (public concept)
+
+The server repository uses process-local Maps. Firebase client configuration and ID-token verification do **not** establish durable Firestore persistence. Official production mode and live writes intentionally fail closed until durable storage, transaction/idempotency handling, shared rate limits, verified bot-token validation, staff provisioning and approval are implemented and tested. Do not flip the flags merely to bypass this gate.

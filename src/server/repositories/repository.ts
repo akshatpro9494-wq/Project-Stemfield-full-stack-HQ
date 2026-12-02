@@ -85,7 +85,8 @@ export class StemfieldRepository {
     mode: 'development' | 'preview' | 'production',
     initialCompanyApprovalMode: 'preview_concept' | 'approved_production',
     initialLiveFormsEnabled: boolean,
-    cacheInvalidator?: () => Promise<void>
+    cacheInvalidator?: () => Promise<void>,
+    private readonly publicDemoReadOnly = false
   ) {
     this.mode = mode;
     this.cacheInvalidator = cacheInvalidator;
@@ -161,7 +162,8 @@ export class StemfieldRepository {
       media: Array.from(this.media.values()),
       settings: {
         companyApprovalMode: this.settings.companyApprovalMode,
-        liveFormsEnabled: this.settings.liveFormsEnabled,
+        liveFormsEnabled: this.settings.liveFormsEnabled && !this.publicDemoReadOnly,
+        publicDemoReadOnly: this.publicDemoReadOnly,
       },
     };
   }

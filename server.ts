@@ -5,6 +5,7 @@ import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import express, { type Request, type Response } from 'express';
 import { checkProductionConfiguration, validateServerEnv } from './src/schemas/env.js';
+import { createErrorResponse } from './src/lib/security.js';
 import { renderSeoHeadTags } from './src/lib/seo.js';
 import { createApiRouter } from './src/server/routes/api.js';
 import { SessionService } from './src/server/auth/session.js';
@@ -52,10 +53,17 @@ export async function createAppServer(options?: {
     throw new Error(`Invalid production configuration: ${prodCheck.errors.join(' ')}`);
   }
 
+  // The current repository is process-local. Never accept official data until durable storage exists.
+  if (env.APP_ENV === 'production' || env.LIVE_FORMS_ENABLED) {
+    throw new Error('Official production writes require a durable repository and verified bot protection; not yet implemented.');
+  }
+
   const repo = new StemfieldRepository(
     env.APP_ENV,
     env.COMPANY_APPROVAL_MODE,
-    env.LIVE_FORMS_ENABLED
+    env.LIVE_FORMS_ENABLED,
+    undefined,
+    env.PUBLIC_DEMO_READ_ONLY
   );
 
   // Ephemeral random signing secret in dev/preview if SESSION_SECRET is unset (never a hardcoded string)
@@ -89,21 +97,30 @@ export async function createAppServer(options?: {
     next();
   });
 
-  app.use(express.json({ limit: '256kb' }));
-
   // Public concept deployments must not accept personal data or allow shared demo state changes.
-  if (process.env.PUBLIC_DEMO_READ_ONLY === 'true') {
+  if (env.PUBLIC_DEMO_READ_ONLY) {
     app.use('/api', (req, res, next) => {
       if (req.method !== 'GET' && req.method !== 'HEAD' && req.method !== 'OPTIONS') {
-        res.status(403).json({ success: false, error: { code: 'PUBLIC_DEMO_READ_ONLY', message: 'This public concept is read-only. Live submissions and administrative changes are disabled.' } });
+        const requestId = crypto.randomUUID();
+        res.setHeader('X-Request-Id', requestId);
+        res.setHeader('Cache-Control', 'no-store');
+        res.status(403).json(createErrorResponse('PUBLIC_DEMO_READ_ONLY', 'This public concept is read-only. Live submissions and administrative changes are disabled.', requestId));
         return;
       }
       next();
     });
   }
 
+  app.use(express.json({ limit: '256kb' }));
+
   // Mount API routes
   app.use('/api', createApiRouter(env, repo, sessionService));
+  app.use('/api', (_req, res) => {
+    const requestId = crypto.randomUUID();
+    res.setHeader('X-Request-Id', requestId);
+    res.setHeader('Cache-Control', 'no-store');
+    res.status(404).json(createErrorResponse('NOT_FOUND', 'API endpoint not found.', requestId));
+  });
 
   // Robots.txt
   app.get('/robots.txt', (_req: Request, res: Response) => {

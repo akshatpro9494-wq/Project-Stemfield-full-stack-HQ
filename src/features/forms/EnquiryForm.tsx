@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAppData } from '../../context/AppDataContext';
+import { LocalWorkflowDemo } from './LocalWorkflowDemo';
 import { apiRequest } from '../../lib/apiClient';
 import {
   Alert,
@@ -121,6 +122,10 @@ export function EnquiryForm({
         : `enq-${Date.now()}-${Math.random().toString(16).slice(2)}`
     );
   };
+
+  if (snapshot.settings.publicDemoReadOnly) {
+    return <LocalWorkflowDemo kind="enquiry" />;
+  }
 
   if (receipt) {
     return (

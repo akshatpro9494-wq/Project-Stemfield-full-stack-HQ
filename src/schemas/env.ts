@@ -12,6 +12,7 @@ export const ServerEnvSchema = z.object({
     .enum(['preview_concept', 'approved_production'])
     .default('preview_concept'),
   LIVE_FORMS_ENABLED: BooleanFlagSchema,
+  PUBLIC_DEMO_READ_ONLY: BooleanFlagSchema,
   SESSION_SECRET: z.string().optional().default(''),
   FIRST_ADMIN_PROVISION_TOKEN: z.string().optional().default(''),
   BOT_PROTECTION_PROVIDER: z
@@ -36,6 +37,7 @@ export function validateServerEnv(rawEnv: Record<string, string | undefined>): S
     APP_URL: rawEnv.APP_URL || 'http://localhost:3000',
     COMPANY_APPROVAL_MODE: rawEnv.COMPANY_APPROVAL_MODE || 'preview_concept',
     LIVE_FORMS_ENABLED: rawEnv.LIVE_FORMS_ENABLED ?? 'false',
+    PUBLIC_DEMO_READ_ONLY: rawEnv.PUBLIC_DEMO_READ_ONLY ?? 'false',
     SESSION_SECRET: rawEnv.SESSION_SECRET ?? '',
     FIRST_ADMIN_PROVISION_TOKEN: rawEnv.FIRST_ADMIN_PROVISION_TOKEN ?? '',
     BOT_PROTECTION_PROVIDER: rawEnv.BOT_PROTECTION_PROVIDER || 'none',

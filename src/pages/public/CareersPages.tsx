@@ -267,7 +267,7 @@ export function CareerDetailPage() {
                   Structured Role Application
                 </h2>
                 <p className="text-sm text-[var(--fg-secondary)] mt-1">
-                  Submit structured background data directly without external file
+                  Explore the structured application process without external file
                   uploads. Applicants must confirm they are 18 years of age or older.
                 </p>
               </div>

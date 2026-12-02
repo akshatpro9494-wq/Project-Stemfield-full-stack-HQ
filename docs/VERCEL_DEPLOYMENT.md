@@ -20,3 +20,7 @@ Configure these in **Vercel Project Settings -> Environment Variables**:
 - `FIREBASE_PROJECT_ID="<firebase project id>"`
 - `FIREBASE_SERVICE_ACCOUNT_JSON="<minified service account JSON>"`
 - `VITE_FIREBASE_*` public web SDK values if connecting to an external Firebase Auth web project.
+
+## Public concept deployment
+
+Use `APP_ENV=preview`, `COMPANY_APPROVAL_MODE=preview_concept`, `LIVE_FORMS_ENABLED=false`, `PUBLIC_DEMO_READ_ONLY=true`. All mutating API requests are blocked before JSON parsing. Public enquiry and career walkthroughs use fictional data locally, never contacting the server; staff sign-in is disabled. Indexing is deliberately disabled. This is public hosting, not an authorized live corporate service. Install with `bun install --frozen-lockfile` (Bun 1.4.4 observed in Vercel), build client and SSR, run lint/typecheck and both test suites.

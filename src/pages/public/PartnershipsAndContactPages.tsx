@@ -30,7 +30,7 @@ const PARTNERSHIP_FAQS = [
     id: 'faq-demo',
     question: 'How does the partnership form work during preview mode?',
     answer:
-      'Until company legal sign-off sets LIVE_FORMS_ENABLED=true, live personal-data collection remains disabled. You can switch to Synthetic Demonstration Mode with fictional test data to inspect form validation and reference receipt generation.',
+      'Until company legal sign-off sets LIVE_FORMS_ENABLED=true, live personal-data collection remains disabled. The public concept offers a local fictional workflow walkthrough; it does not send or store submissions.',
   },
   {
     id: 'faq-scope',
@@ -129,8 +129,7 @@ export function PartnershipsPage() {
                     Institutional Partnership Enquiry
                   </h2>
                   <p className="text-sm text-[var(--fg-secondary)] mt-1">
-                    No login account is needed. Submit structured details to generate a
-                    tracked reference number.
+                    No login account is needed. Explore the proposed institutional enquiry workflow.
                   </p>
                 </div>
               </div>
@@ -243,7 +242,7 @@ export function ContactPage() {
                     General Corporate Enquiry
                   </h2>
                   <p className="text-sm text-[var(--fg-secondary)] mt-1">
-                    Submit a structured corporate message with explicit consent and mode
+                    Explore the structured corporate enquiry process with explicit consent and mode
                     transparency.
                   </p>
                 </div>

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAppData } from '../../context/AppDataContext';
+import { LocalWorkflowDemo } from './LocalWorkflowDemo';
 import { apiRequest } from '../../lib/apiClient';
 import type { JobVacancy } from '../../types/domain';
 import {
@@ -50,6 +51,10 @@ export function ApplicationForm({ vacancy }: { vacancy: JobVacancy }) {
         </p>
       </Alert>
     );
+  }
+
+  if (snapshot.settings.publicDemoReadOnly) {
+    return <LocalWorkflowDemo kind="application" />;
   }
 
   if (receipt) {

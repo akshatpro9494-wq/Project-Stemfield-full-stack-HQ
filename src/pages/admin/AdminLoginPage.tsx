@@ -14,7 +14,7 @@ import {
 } from '../../components/ui/Primitives';
 
 export function AdminLoginPage() {
-  const { authState, refreshAuthSession } = useAppData();
+  const { snapshot, authState, refreshAuthSession } = useAppData();
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [showProvision, setShowProvision] = useState(false);
@@ -128,10 +128,15 @@ export function AdminLoginPage() {
               </Alert>
             )}
 
+            {snapshot.settings.publicDemoReadOnly && (
+              <Alert variant="info" title="Public Concept — Staff Access Disabled">
+                <p>Administrative sign-in and account provisioning are disabled on this public demonstration. No Google account is required to browse the site.</p>
+              </Alert>
+            )}
             <div className="space-y-3">
               <Button
                 onClick={handleGoogleSignIn}
-                disabled={loading || !firebaseReady}
+                disabled={loading || !firebaseReady || snapshot.settings.publicDemoReadOnly}
                 className="w-full"
               >
                 <ShieldCheck className="w-4 h-4" aria-hidden="true" />
