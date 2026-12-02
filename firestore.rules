@@ -1,0 +1,304 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global safety net: default deny everything
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Primitive helpers
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null && request.auth.uid != null;
+    }
+
+    function isEmailVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function staffDoc(uid) {
+      return get(/databases/$(database)/documents/staff/$(uid)).data;
+    }
+
+    function isStaffActive() {
+      return isEmailVerified()
+        && exists(/databases/$(database)/documents/staff/$(request.auth.uid))
+        && staffDoc(request.auth.uid).active == true;
+    }
+
+    function isAdmin() {
+      return isStaffActive() && staffDoc(request.auth.uid).role == 'administrator';
+    }
+
+    function isEditorOrAdmin() {
+      return isStaffActive()
+        && (staffDoc(request.auth.uid).role == 'editor' || staffDoc(request.auth.uid).role == 'administrator');
+    }
+
+    // Entity validators
+    function isValidStaff(data) {
+      return data.keys().hasAll(['uid', 'email', 'displayName', 'role', 'active', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'email', 'displayName', 'role', 'active', 'createdAt', 'updatedAt'])
+        && isValidId(data.uid)
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 254
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 120
+        && (data.role == 'editor' || data.role == 'administrator')
+        && data.active is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidDraft(data) {
+      return data.keys().hasAll(['id', 'type', 'slug', 'title', 'summary', 'status', 'approvalStatus', 'revision', 'editorId', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['id', 'type', 'slug', 'title', 'summary', 'status', 'approvalStatus', 'revision', 'seoTitle', 'seoDescription', 'editorId', 'createdAt', 'updatedAt'])
+        && isValidId(data.id)
+        && data.type in ['institution', 'solution', 'project', 'article', 'event', 'job', 'page_section']
+        && data.slug is string && data.slug.size() >= 1 && data.slug.size() <= 120 && data.slug.matches('^[a-z0-9]+(?:-[a-z0-9]+)*$')
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 180
+        && data.summary is string && data.summary.size() >= 1 && data.summary.size() <= 600
+        && data.status in ['draft', 'in_review', 'published', 'archived']
+        && data.approvalStatus in ['unverified', 'source_verified', 'approved', 'rejected']
+        && data.revision is int && data.revision >= 1
+        && (!('seoTitle' in data) || (data.seoTitle is string && data.seoTitle.size() <= 120))
+        && (!('seoDescription' in data) || (data.seoDescription is string && data.seoDescription.size() <= 320))
+        && data.editorId is string && data.editorId.size() >= 1 && data.editorId.size() <= 128
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidPublished(data) {
+      return data.keys().hasAll(['id', 'type', 'slug', 'title', 'summary', 'status', 'approvalStatus', 'revision', 'publishedAt'])
+        && data.keys().hasOnly(['id', 'type', 'slug', 'title', 'summary', 'status', 'approvalStatus', 'revision', 'publishedAt'])
+        && isValidId(data.id)
+        && data.type in ['institution', 'solution', 'project', 'article', 'event', 'job', 'page_section']
+        && data.slug is string && data.slug.size() >= 1 && data.slug.size() <= 120
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 180
+        && data.summary is string && data.summary.size() >= 1 && data.summary.size() <= 600
+        && data.status in ['published', 'archived']
+        && data.approvalStatus in ['source_verified', 'approved']
+        && data.revision is int && data.revision >= 1
+        && data.publishedAt is timestamp;
+    }
+
+    function isValidPublicCatalogDoc(data) {
+      return data.keys().hasAll(['id', 'slug', 'status'])
+        && isValidId(data.id)
+        && data.slug is string && data.slug.size() >= 1 && data.slug.size() <= 120
+        && data.status in ['draft', 'published', 'archived'];
+    }
+
+    function isValidEnquiryUpdate(data) {
+      return data.keys().hasAll(['id', 'referenceCode', 'contactName', 'organization', 'email', 'category', 'status', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['id', 'referenceCode', 'contactName', 'organization', 'email', 'category', 'status', 'notes', 'createdAt', 'updatedAt'])
+        && isValidId(data.id)
+        && data.referenceCode is string && data.referenceCode.size() >= 6 && data.referenceCode.size() <= 32
+        && data.contactName is string && data.contactName.size() >= 2 && data.contactName.size() <= 120
+        && data.organization is string && data.organization.size() >= 2 && data.organization.size() <= 160
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 254
+        && data.category is string && data.category.size() >= 2 && data.category.size() <= 60
+        && data.status in ['received', 'under_review', 'contacted', 'resolved', 'archived']
+        && (!('notes' in data) || (data.notes is string && data.notes.size() <= 2000))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidApplicationUpdate(data) {
+      return data.keys().hasAll(['id', 'referenceCode', 'jobId', 'applicantName', 'email', 'status', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['id', 'referenceCode', 'jobId', 'applicantName', 'email', 'status', 'notes', 'createdAt', 'updatedAt'])
+        && isValidId(data.id)
+        && isValidId(data.jobId)
+        && data.referenceCode is string && data.referenceCode.size() >= 6 && data.referenceCode.size() <= 32
+        && data.applicantName is string && data.applicantName.size() >= 2 && data.applicantName.size() <= 120
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 254
+        && data.status in ['submitted', 'shortlisted', 'interviewing', 'closed', 'archived']
+        && (!('notes' in data) || (data.notes is string && data.notes.size() <= 2000))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // 1. Staff registry: strictly private, admin-managed
+    match /staff/{uid} {
+      allow get: if isValidId(uid) && ((isEmailVerified() && request.auth.uid == uid) || isAdmin());
+      allow list: if isAdmin() && resource.data.uid is string;
+      allow create: if isValidId(uid) && isAdmin() && isValidStaff(incoming())
+        && incoming().uid == uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(uid) && isAdmin() && isValidStaff(incoming())
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'role', 'active', 'updatedAt']);
+      allow delete: if false;
+    }
+
+    // 2. Content Drafts: editors and admins only, never public
+    match /contentDrafts/{draftId} {
+      allow get: if isValidId(draftId) && isEditorOrAdmin();
+      allow list: if isEditorOrAdmin() && resource.data.id is string;
+      allow create: if isValidId(draftId) && isEditorOrAdmin() && isValidDraft(incoming())
+        && incoming().id == draftId
+        && incoming().editorId == request.auth.uid
+        && incoming().status == 'draft'
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(draftId) && isValidDraft(incoming())
+        && incoming().id == existing().id
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin() ||
+          (
+            isEditorOrAdmin()
+            && incoming().status in ['draft', 'in_review']
+            && incoming().approvalStatus == existing().approvalStatus
+            && incoming().diff(existing()).affectedKeys().hasOnly(['title', 'summary', 'slug', 'status', 'seoTitle', 'seoDescription', 'revision', 'editorId', 'updatedAt'])
+          )
+        );
+      allow delete: if isValidId(draftId) && isAdmin();
+    }
+
+    // 3. Published Content: public read ONLY when status == 'published'; admin-only writes
+    match /publishedContent/{docId} {
+      allow get: if isValidId(docId) && (existing().status == 'published' || isEditorOrAdmin());
+      allow list: if resource.data.status == 'published';
+      allow create: if isValidId(docId) && isAdmin() && isValidPublished(incoming())
+        && incoming().id == docId
+        && incoming().publishedAt == request.time;
+      allow update: if isValidId(docId) && isAdmin() && isValidPublished(incoming())
+        && incoming().id == existing().id
+        && incoming().diff(existing()).affectedKeys().hasOnly(['slug', 'title', 'summary', 'status', 'approvalStatus', 'revision', 'publishedAt']);
+      allow delete: if isValidId(docId) && isAdmin();
+    }
+
+    // 4. Content Revisions: immutable staff history
+    match /contentRevisions/{revisionId} {
+      allow get: if isValidId(revisionId) && isEditorOrAdmin();
+      allow list: if isEditorOrAdmin() && resource.data.contentId is string;
+      allow create: if isValidId(revisionId) && isAdmin()
+        && incoming().keys().hasAll(['id', 'contentId', 'revision', 'actorId', 'createdAt'])
+        && incoming().keys().hasOnly(['id', 'contentId', 'revision', 'actorId', 'createdAt'])
+        && incoming().id == revisionId
+        && isValidId(incoming().contentId)
+        && incoming().revision is int
+        && incoming().actorId == request.auth.uid
+        && incoming().createdAt == request.time;
+      allow update, delete: if false;
+    }
+
+    // 5-9. Public catalog collections (published read-only, admin write)
+    match /institutions/{institutionId} {
+      allow get: if isValidId(institutionId) && (existing().status == 'published' || isEditorOrAdmin());
+      allow list: if resource.data.status == 'published';
+      allow create, update: if isValidId(institutionId) && isAdmin() && isValidPublicCatalogDoc(incoming());
+      allow delete: if isValidId(institutionId) && isAdmin();
+    }
+
+    match /solutions/{solutionId} {
+      allow get: if isValidId(solutionId) && (existing().status == 'published' || isEditorOrAdmin());
+      allow list: if resource.data.status == 'published';
+      allow create, update: if isValidId(solutionId) && isAdmin() && isValidPublicCatalogDoc(incoming());
+      allow delete: if isValidId(solutionId) && isAdmin();
+    }
+
+    match /projects/{projectId} {
+      allow get: if isValidId(projectId) && (existing().status == 'published' || isEditorOrAdmin());
+      allow list: if resource.data.status == 'published';
+      allow create, update: if isValidId(projectId) && isAdmin() && isValidPublicCatalogDoc(incoming());
+      allow delete: if isValidId(projectId) && isAdmin();
+    }
+
+    match /articles/{articleId} {
+      allow get: if isValidId(articleId) && (existing().status == 'published' || isEditorOrAdmin());
+      allow list: if resource.data.status == 'published';
+      allow create, update: if isValidId(articleId) && isAdmin() && isValidPublicCatalogDoc(incoming());
+      allow delete: if isValidId(articleId) && isAdmin();
+    }
+
+    match /events/{eventId} {
+      allow get: if isValidId(eventId) && (existing().status == 'published' || isEditorOrAdmin());
+      allow list: if resource.data.status == 'published';
+      allow create, update: if isValidId(eventId) && isAdmin() && isValidPublicCatalogDoc(incoming());
+      allow delete: if isValidId(eventId) && isAdmin();
+    }
+
+    match /jobs/{jobId} {
+      allow get: if isValidId(jobId) && (existing().vacancyStatus == 'open' || existing().vacancyStatus == 'closed' || isEditorOrAdmin());
+      allow list: if resource.data.vacancyStatus == 'open';
+      allow create, update: if isValidId(jobId) && isAdmin()
+        && incoming().keys().hasAll(['id', 'slug', 'title', 'department', 'vacancyStatus'])
+        && isValidId(incoming().id);
+      allow delete: if isValidId(jobId) && isAdmin();
+    }
+
+    // 10. Enquiries: strictly admin-only read/update/delete; public creation goes through server API
+    match /enquiries/{enquiryId} {
+      allow get: if isValidId(enquiryId) && isAdmin();
+      allow list: if isAdmin() && resource.data.status is string;
+      allow create: if false;
+      allow update: if isValidId(enquiryId) && isAdmin() && isValidEnquiryUpdate(incoming())
+        && incoming().id == existing().id
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'notes', 'updatedAt']);
+      allow delete: if isValidId(enquiryId) && isAdmin();
+    }
+
+    // 11. Applications: strictly admin-only read/update/delete; public creation goes through server API
+    match /applications/{applicationId} {
+      allow get: if isValidId(applicationId) && isAdmin();
+      allow list: if isAdmin() && resource.data.jobId is string;
+      allow create: if false;
+      allow update: if isValidId(applicationId) && isAdmin() && isValidApplicationUpdate(incoming())
+        && incoming().id == existing().id
+        && incoming().jobId == existing().jobId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'notes', 'updatedAt']);
+      allow delete: if isValidId(applicationId) && isAdmin();
+    }
+
+    // 12. Media registry: public read for approved assets, admin write
+    match /media/{mediaId} {
+      allow get: if isValidId(mediaId);
+      allow list: if resource.data.id is string;
+      allow create, update, delete: if isValidId(mediaId) && isAdmin();
+    }
+
+    // 13. Audit logs: immutable, admin-read only
+    match /auditLogs/{logId} {
+      allow get: if isValidId(logId) && isAdmin();
+      allow list: if isAdmin() && resource.data.actorId is string;
+      allow create, update, delete: if false;
+    }
+
+    // 14. Rate limits: strictly server-side
+    match /rateLimits/{limitId} {
+      allow read, write: if false;
+    }
+
+    // 15. Settings: admin-only
+    match /settings/{settingId} {
+      allow get: if isValidId(settingId) && isAdmin();
+      allow list: if false;
+      allow create, update: if isValidId(settingId) && isAdmin()
+        && incoming().keys().hasAll(['id', 'companyApprovalMode', 'liveFormsEnabled', 'updatedAt'])
+        && incoming().keys().hasOnly(['id', 'companyApprovalMode', 'liveFormsEnabled', 'updatedAt'])
+        && incoming().updatedAt == request.time;
+      allow delete: if false;
+    }
+  }
+}

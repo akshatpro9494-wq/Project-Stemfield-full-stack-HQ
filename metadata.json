@@ -1,0 +1,8 @@
+{
+  "name": "Stemfield Eduventures",
+  "description": "Corporate digital headquarters for Stemfield Eduventures Private Limited — Education beyond boundaries.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

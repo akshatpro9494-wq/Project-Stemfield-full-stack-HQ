@@ -1,0 +1,1213 @@
+# STEMFIELD EDUVENTURES — PREMIUM EXPERIENCE UPGRADE v2.1
+
+## 1. Mission and scope
+
+Upgrade the existing Stemfield Eduventures application into an exceptionally polished, authentic, immersive, interactive and publicly deployable corporate education website.
+
+This is an enhancement of the existing application, not a replacement project.
+
+Preserve all functional requirements, backend integrations, administrator functionality, content management, authentication, security policies, business workflows and architectural requirements from the original master specification.
+
+The existing website should be transformed from a conventional corporate information portal into a contemporary flagship digital experience.
+
+The user has confirmed that the school has explicitly granted permission to use its authentic institutional branding, logos, photographs and factual materials for this project.
+
+Use these authorized real assets extensively, while respecting the scope of that permission, individual privacy and any third-party rights.
+
+Do not impose artificial source-code length restrictions.
+
+Prioritize exceptional design quality, functionality, authenticity, accessibility, performance and maintainability.
+
+## 2. Preserve the existing implementation
+
+Before making changes:
+
+- Inspect the existing application architecture.
+- Identify implemented routes and components.
+- Identify existing authentication and database integrations.
+- Inspect the content management system.
+- Identify incomplete functionality.
+- Inspect current visual styling and interaction behavior.
+- Identify deployment incompatibilities.
+- Preserve working features.
+
+Do not discard the existing repository or rebuild it unnecessarily.
+
+Do not replace functional backend services with mock interfaces.
+
+Do not remove existing features to simplify the visual upgrade.
+
+Do not redesign the administrator security model merely to improve convenience.
+
+The upgrade must improve the complete application without introducing regressions.
+
+## 3. Authentic institutional assets
+
+Replace generic stock photography, fabricated campus images and inaccurate illustrative facility photographs with genuine authorized Stemfield photography.
+
+Prioritize the following official sources:
+
+- https://stemfield.com/
+- https://stemfield.com/home
+- https://www.stemfield.com/stemfield-campus
+- https://www.stemfield.com/photo-album
+- https://baldeobagh.stemfield.com/
+- https://baldeobagh.stemfield.com/stemfield-campus
+- https://baldeobagh.stemfield.com/photo-album
+- https://ssa.stemfield.com/
+- https://ssa.stemfield.com/gallery/
+- https://www.stemfieldlabs.com/
+- https://www.stemfieldlabs.com/stemfield-story
+- https://www.stemfield.com/skill-lab
+
+Inspect the actual official websites and their accessible image assets.
+
+Retrieve genuine authorized images through normal public asset URLs.
+
+Do not bypass authentication, access restrictions or private storage.
+
+Use school-supplied original assets whenever available.
+
+Acquire appropriate real images of:
+
+- Campus buildings.
+- School entrances.
+- Architectural infrastructure.
+- Classrooms.
+- Libraries.
+- Science laboratories.
+- Computer laboratories.
+- Robotics and AI laboratories.
+- Innovation facilities.
+- Sports grounds.
+- Sports facilities.
+- Educational exhibitions.
+- Approved school events.
+- Institutional activities.
+- Approved leadership photographs.
+
+Prefer facility-focused photographs that do not prominently identify students.
+
+Use identifiable student photographs only when the relevant publication permissions cover their use on this website.
+
+Never expose private student information.
+
+Do not generate artificial student portraits or fabricated representations of actual facilities.
+
+## 4. Official logo and brand identity
+
+Locate and use the authentic, approved Stemfield logo.
+
+Prefer:
+
+1. An official company-supplied SVG.
+2. An official high-resolution transparent PNG.
+3. An authorized original logo asset from an official website.
+
+Use the correct logo for each associated institution.
+
+Do not use the school logo as the legal corporate company's logo unless its use for the corporate identity is approved.
+
+If a separate Stemfield Eduventures corporate logo does not exist, combine the approved shared Stemfield mark with correctly typeset corporate naming only when authorized.
+
+Preserve original logo proportions and colors.
+
+Do not stretch, recolor, distort, recreate or invent an official logo.
+
+Implement:
+
+- Desktop header branding.
+- Mobile header branding.
+- Footer branding.
+- Appropriate light and dark logo treatments.
+- Favicon.
+- Apple touch icon.
+- Social preview branding.
+- Metadata branding.
+- Administrator branding.
+
+Verify that every logo renders correctly on both light and dark backgrounds.
+
+## 5. Local asset management
+
+Do not depend on unreliable hotlinked images.
+
+Download authorized public assets into organized local project directories.
+
+Suggested structure:
+
+```text
+public/
+  brand/
+    stemfield-logo.svg
+    stemfield-logo.png
+    favicon.ico
+  images/
+    campus/
+    facilities/
+    robotics/
+    innovation/
+    sports/
+    events/
+    leadership/
+  models/
+  textures/
+```
+
+Use actual verified asset formats rather than assigning inaccurate file extensions.
+
+Generate optimized WebP or AVIF variants where appropriate.
+
+Preserve original authorized source files separately when needed.
+
+Implement responsive image sizes, appropriate cropping, lazy loading and reserved image dimensions.
+
+Maintain an asset provenance manifest containing:
+
+- Asset identifier.
+- Local path.
+- Original URL or supplied filename.
+- Associated institution.
+- Description.
+- Usage permission.
+- Date retrieved.
+- Alternative text.
+- Attribution requirements.
+- Optimization status.
+
+Do not invent remote image URLs.
+
+Do not mark an asset as successfully downloaded unless its contents have actually been retrieved and verified.
+
+If asset retrieval is blocked, document the exact unavailable assets and retain honest temporary placeholders rather than generating fake campus photographs.
+
+## 6. Completely authentic institutional information
+
+Perform a targeted fact-verification pass across all existing website content.
+
+Replace synthetic, provisional, generic or inaccurate corporate information with genuine source-backed information wherever available.
+
+Verify:
+
+- Registered corporate name.
+- Corporate registration details.
+- Leadership positions.
+- Institutional history.
+- Founding dates.
+- Educational initiatives.
+- Campus locations.
+- Existing educational programs.
+- Sports facilities.
+- Innovation laboratories.
+- Robotics and AI facilities.
+- Institutional affiliations.
+- Published achievements.
+- Contact details.
+- Official email addresses.
+- Official telephone numbers.
+- Official external links.
+- Current events and announcements.
+
+Use official sources first.
+
+Use MCA records for corporate identity and CBSE records for applicable school affiliation details.
+
+Distinguish Stemfield Eduventures Private Limited from Stemfield Group, its educational institutions, managing society and Dubai-associated entities.
+
+Do not infer legal ownership from shared branding.
+
+Never fabricate numbers, achievements, partnerships, leadership biographies or educational outcomes.
+
+Do not present historical events as upcoming events.
+
+If no real vacancy exists, display an authentic no-openings state.
+
+If there is no approved article, omit fictional articles.
+
+The user's authorization to use real institutional materials does not authorize inventing unavailable facts.
+
+Maintain field-level provenance and record unresolved factual discrepancies.
+
+## 7. New creative direction
+
+Adopt a refined visual identity titled:
+
+**LIVING EMERALD — FIELDS OF POSSIBILITY**
+
+The website should combine:
+
+- Premium contemporary education branding.
+- High-end product presentation.
+- Architectural photography.
+- Editorial typography.
+- Interactive 3D technology.
+- Refined motion design.
+- Immersive visual storytelling.
+
+Take inspiration from the quality and sophistication of:
+
+- Apple product experiences.
+- Contemporary international university websites.
+- Premium architecture and design studios.
+- Modern research institutions.
+- Award-winning interactive digital experiences.
+
+Do not directly copy their designs.
+
+Create an original Stemfield-specific experience.
+
+The website must NOT resemble:
+
+- A government information portal.
+- An outdated school management website.
+- A generic Bootstrap template.
+- A basic administrative dashboard.
+- A collection of white information cards.
+- A stereotypical AI-generated SaaS landing page.
+
+Every section should feel deliberately designed.
+
+## 8. Refined color palette
+
+Use the following proposed enhanced palette, adjusting it where necessary to harmonize with the authentic logo:
+
+- Obsidian Forest: #091F1A
+- Signature Emerald: #0D7452
+- Fresh Jade: #37B88A
+- Porcelain: #FAF9F5
+- Mist Sage: #E3EDE7
+- Champagne Gold: #C5A66B
+- Graphite: #142620
+- Pure White: #FFFFFF
+
+Introduce controlled tonal gradients using adjacent shades of emerald and forest green.
+
+Use subtle atmospheric depth, photographic overlays, environmental lighting and material-inspired surfaces.
+
+Avoid excessive neon, oversaturation and unrelated colors.
+
+Use fresh jade selectively for interactive highlights.
+
+Use champagne gold sparingly for premium accents and fine details.
+
+Create accessible semantic color variants for text, buttons, borders, states and focus indicators.
+
+Maintain WCAG AA contrast.
+
+Do not allow the visual treatment to compromise the authentic logo.
+
+## 9. Advanced typography
+
+Retain Manrope and Source Sans 3 unless a clearly justified typographic refinement produces a better brand experience.
+
+Implement:
+
+- Oversized editorial headlines.
+- Carefully controlled typography scale.
+- Strong hierarchy.
+- Fluid font sizes.
+- Optical alignment.
+- Refined letter spacing.
+- Comfortable reading widths.
+- Intentional line breaks.
+- Large display numerals only for verified statistics.
+
+Use typography as a major design element rather than relying on decorative boxes.
+
+Allow selected headline sections to use creative layouts without compromising semantic document structure.
+
+## 10. Reimagined flagship homepage
+
+Rebuild the homepage presentation into an immersive flagship experience.
+
+### Opening experience
+
+Create a cinematic, near-full-viewport hero.
+
+Use a genuine Stemfield facility photograph as a primary visual element.
+
+Combine it with sophisticated forest-green tones, editorial typography and selective Three.js visual elements.
+
+The main headline should remain immediately readable.
+
+Use:
+
+**Education beyond boundaries.**
+
+unless approved institutional messaging provides a more appropriate headline.
+
+Include:
+
+- Real logo.
+- Compelling introduction.
+- Primary ecosystem exploration CTA.
+- Institutional partnership CTA.
+- Subtle depth and responsive motion.
+- Premium photographic treatment.
+- Clear indication of what visitors can explore.
+
+Do not hide essential content behind an introductory animation.
+
+Do not require visitors to wait for 3D assets before navigating.
+
+### Institutional introduction
+
+Use a visually balanced editorial composition combining authentic facility photographs and source-backed organizational information.
+
+### Ecosystem experience
+
+Transform the ecosystem section into a visually rich, interactive experience.
+
+Use authentic campus and institutional photography.
+
+Create asymmetric photographic layouts rather than repetitive uniform cards.
+
+### Facilities showcase
+
+Add a dedicated immersive facility showcase featuring authentic:
+
+- Classrooms.
+- Laboratories.
+- Libraries.
+- Sports infrastructure.
+- Robotics facilities.
+- Educational spaces.
+
+Use interactive gallery transitions, meaningful captions and appropriate facility categories.
+
+### Innovation showcase
+
+Create a sophisticated dark section that combines real innovation laboratory photography with interactive 3D educational demonstrations.
+
+### Corporate journey
+
+Present the verified institutional history through a polished timeline.
+
+### Partnerships
+
+Use a strong business-oriented section with clear collaboration pathways.
+
+### News and events
+
+Display only genuine verified and approved content.
+
+### Closing experience
+
+Create an impactful closing CTA and elegant corporate footer.
+
+The homepage should feel like a continuous narrative with intentional rhythm, visual variation and strong art direction.
+
+## 11. Three.js and React Three Fiber
+
+Introduce real hardware-accelerated interactive 3D experiences using:
+
+- Three.js.
+- @react-three/fiber.
+- @react-three/drei where useful.
+- Compatible stable React dependencies.
+
+Use Three.js meaningfully rather than merely adding decorative rotating objects.
+
+Ensure dependency versions are compatible with the existing React and Next.js versions.
+
+Do not use experimental rendering APIs unless justified and supported by the actual runtime.
+
+WebGL should provide the baseline broadly compatible rendering path.
+
+WebGPU may be an optional enhancement only if it has a reliable fallback and does not compromise deployment compatibility.
+
+Keep all 3D rendering inside appropriately isolated client components.
+
+Use dynamic imports with server-side rendering disabled for browser-dependent canvases.
+
+Do not disable server rendering for the entire website.
+
+## 12. Signature 3D hero experience
+
+Create an original, premium 3D visual identity inspired by:
+
+- Engineering.
+- Mathematical precision.
+- Scientific discovery.
+- Interconnected knowledge.
+- Educational growth.
+
+Potential composition:
+
+A central geometric sculpture composed of translucent emerald materials, finely machined metallic rings, orbital structures and interconnected nodes.
+
+Use:
+
+- Physically based materials.
+- Restrained reflections.
+- Soft studio lighting.
+- Ambient depth.
+- Fine geometric detail.
+- Elegant movement.
+- Controlled camera composition.
+
+The sculpture should feel like a premium scientific installation.
+
+Avoid generic glowing spheres, chaotic particles or excessive neon.
+
+Implement gentle pointer-responsive motion on supported devices.
+
+Provide touch-friendly interaction.
+
+The experience must never obstruct primary text or navigation.
+
+Include an attractive static fallback for reduced-motion settings, unsupported browsers or weak devices.
+
+## 13. Interactive 3D educational ecosystem
+
+Create an optional interactive 3D visualization representing the educational ecosystem.
+
+Use a conceptual network of nodes corresponding to the real verified institutions and initiatives.
+
+Each node should provide:
+
+- Institution name.
+- Relevant icon or conceptual model.
+- Verified description.
+- Associated authentic image.
+- Link to its profile.
+
+Allow users to explore the ecosystem through pointer, touch and equivalent keyboard-accessible HTML controls.
+
+Use a coherent visual composition.
+
+Do not imply unverified corporate ownership relationships through the network structure.
+
+Provide a conventional accessible directory alongside the 3D visualization.
+
+The 3D experience must supplement navigation rather than replace it.
+
+## 14. Interactive innovation laboratory
+
+Create several genuinely interactive Three.js educational modules.
+
+### Robotics explorer
+
+Build an original conceptual robotic arm with:
+
+- Articulated joints.
+- Interactive rotation controls.
+- Joint limits.
+- Reset controls.
+- Camera inspection.
+- Educational explanations.
+
+Use an original conceptual model unless an accurate authorized model of actual Stemfield hardware is available.
+
+### Aerospace explorer
+
+Build a lightweight interactive aircraft or wing model.
+
+Allow users to examine conceptual relationships between wing orientation, airflow and lift.
+
+Clearly identify simplified educational relationships and avoid claiming engineering-grade simulation accuracy.
+
+### Electronics explorer
+
+Build a conceptual 3D electronics learning experience featuring:
+
+- Electronic components.
+- Connection paths.
+- Interactive component selection.
+- Educational descriptions.
+
+### AI and perception explorer
+
+Build a visual interactive representation of:
+
+- Sensor inputs.
+- Feature extraction.
+- Object recognition.
+- Decision outputs.
+
+Explain the conceptual nature of the visualization.
+
+### Mathematical geometry explorer
+
+Build a refined interactive geometry experience involving transformations, intersections or three-dimensional mathematical forms.
+
+Every module must contain functional controls, meaningful explanations and reset functionality.
+
+Do not present these original educational demonstrations as verified Stemfield research projects or actual installed equipment.
+
+## 15. Real campus immersive galleries
+
+Develop a premium facility exploration experience using authentic photography.
+
+Features:
+
+- Fullscreen photo viewing.
+- Smooth image transitions.
+- Thumbnail navigation.
+- Facility categories.
+- Keyboard navigation.
+- Touch gestures.
+- Accessible controls.
+- Actual descriptive captions.
+- Campus and branch filtering.
+- Responsive layouts.
+
+Create cinematic photographic storytelling through carefully composed image sequences.
+
+If genuine panoramic or 360-degree images are available, implement an optional panoramic viewer.
+
+Do not fabricate an accurate virtual campus tour from ordinary photographs.
+
+Do not generate fictional floor plans or claim a 3D reconstruction represents the real campus without suitable source material.
+
+## 16. Advanced motion design
+
+Implement a consistent motion system using CSS, Motion and Three.js where appropriate.
+
+Enhance:
+
+- Page transitions.
+- Section entrances.
+- Image reveals.
+- Menu transitions.
+- Interactive gallery transitions.
+- Button feedback.
+- Hover states.
+- Tab transitions.
+- Accordion transitions.
+- Modal transitions.
+- Content filtering.
+- Loading states.
+- Selected 3D interactions.
+
+Animations should be physically believable and carefully eased.
+
+Use spring-based interactions selectively.
+
+Avoid generic repetitive fade-up animations on every element.
+
+Use cinematic motion for important transitions and restrained motion for routine interfaces.
+
+Motion should feel fluid, responsive and premium.
+
+Never introduce scroll hijacking.
+
+Do not delay navigation while animations complete.
+
+Maintain browser history, focus behavior and URL correctness.
+
+## 17. Premium interaction details
+
+Add carefully considered microinteractions throughout the website:
+
+- Subtle image zoom within clipped containers.
+- Refined directional link animations.
+- Interactive photographic cards.
+- Context-sensitive hover feedback.
+- Smooth expandable content.
+- Elegant filter transitions.
+- Visually satisfying form feedback.
+- Accurate loading progress indicators.
+- Responsive navigation indicators.
+- Sophisticated mobile menu transitions.
+- Animated but accessible search interactions.
+- Smooth gallery gestures.
+
+Use visual effects selectively.
+
+Avoid making every component move simultaneously.
+
+Do not make hover-dependent interactions inaccessible on touchscreen devices.
+
+Keep buttons immediately responsive.
+
+## 18. UX redesign
+
+Improve the complete user journey.
+
+A visitor should be able to quickly answer:
+
+- What is Stemfield?
+- What educational institutions are associated with it?
+- What facilities exist?
+- What educational solutions are available?
+- What innovation programs are offered?
+- How can an institution collaborate?
+- Where can approved contact information be found?
+
+Prioritize:
+
+- Clear information architecture.
+- Predictable navigation.
+- Meaningful page hierarchy.
+- Minimal interaction friction.
+- Strong contextual calls to action.
+- Fast search.
+- Useful filters.
+- Consistent visual feedback.
+- Excellent readability.
+- Mobile ergonomics.
+
+Do not force users through complex 3D interactions to obtain ordinary information.
+
+Make every essential task possible through conventional HTML interfaces.
+
+## 19. Navigation modernization
+
+Redesign the header into an elegant premium navigation experience.
+
+Requirements:
+
+- Authentic logo.
+- Carefully balanced desktop navigation.
+- Modern accessible mega menus where useful.
+- Clear current-page indicators.
+- Premium partnership CTA.
+- Sticky behavior without obstructing content.
+- Smooth transition between initial hero and scrolled states.
+- Well-designed mobile menu.
+- Complete keyboard accessibility.
+
+Mega menus may include authentic institution thumbnails and relevant featured links.
+
+Do not overload navigation with unnecessary decoration.
+
+Provide an accessible site-wide search interface.
+
+Do not sacrifice clarity for experimental interaction design.
+
+## 20. Page-specific visual upgrades
+
+Apply the modernized visual system to every existing route.
+
+### About
+
+Use editorial layouts, authentic leadership imagery where approved, real historical information and refined timeline interactions.
+
+### Ecosystem
+
+Use immersive photographic institution profiles, interactive filtering and the optional 3D ecosystem explorer.
+
+### Solutions
+
+Use contemporary product-style presentation, verified information and meaningful interactive descriptions.
+
+### Innovation
+
+Use high-quality real facility photographs, interactive Three.js modules and technical storytelling.
+
+### Partnerships
+
+Create a sophisticated professional B2B experience with clear pathways and functional enquiry forms.
+
+### Insights
+
+Use an elegant editorial publication layout with real articles and events.
+
+### Careers
+
+Use a modern recruitment interface displaying real approved vacancies.
+
+### Contact
+
+Create a clean, polished contact experience with accurate information and functional form states.
+
+### Search
+
+Create a fast, accessible and visually refined search experience.
+
+### Administration
+
+Improve the administrator portal's consistency, usability and polish.
+
+Keep administrative interfaces efficient and professional.
+
+Do not add decorative Three.js scenes to administrative tables or forms.
+
+## 21. Three.js performance engineering
+
+The website must remain smooth on ordinary laptops and mobile phones.
+
+Do not assume visitors have powerful discrete GPUs.
+
+Implement adaptive quality management.
+
+Use:
+
+- Demand-based rendering where continuous rendering is unnecessary.
+- Explicit invalidation when interactions change the scene.
+- Visibility-based rendering.
+- Pausing when a canvas is offscreen.
+- Pausing when the browser tab is hidden.
+- Adaptive device pixel ratio.
+- Optimized geometries.
+- Shared geometries and materials.
+- Instancing for repeated meshes.
+- Efficient texture sizes.
+- Compressed models and textures where beneficial.
+- Dynamic imports.
+- Lazy initialization.
+- Resource disposal.
+- WebGL context-loss recovery.
+- Appropriate antialiasing settings.
+
+Avoid unnecessarily maintaining several active WebGL canvases simultaneously.
+
+Avoid excessive draw calls.
+
+Do not use React state updates every frame where direct Three.js references are appropriate.
+
+Avoid GPU-intensive postprocessing on mobile.
+
+Enable expensive reflections, shadows or postprocessing only when they meaningfully improve the visual experience and measured performance supports them.
+
+Use adaptive rendering tiers:
+
+**High quality:** Suitable devices may use enhanced lighting, reflections and visual detail.
+
+**Balanced quality:** Reduced pixel ratio and moderate effects.
+
+**Low quality:** Simplified materials, limited effects and reduced rendering workload.
+
+**Static fallback:** Optimized imagery or SVG for unsupported devices, reduced-motion users or severe performance limitations.
+
+Provide an accessible way to disable optional animated experiences.
+
+Target smooth interaction and approximately 60 FPS on suitable hardware, without claiming universal frame rates.
+
+Measure actual performance where available.
+
+## 22. Loading performance
+
+Do not allow Three.js to compromise the initial website load.
+
+Essential HTML content, navigation, typography and hero imagery must become usable independently of 3D assets.
+
+Use progressive enhancement.
+
+Requirements:
+
+- Render meaningful server-generated content immediately.
+- Prioritize the main hero image.
+- Defer nonessential 3D bundles.
+- Lazy-load below-the-fold scenes.
+- Avoid downloading unnecessary models on mobile.
+- Reserve canvas dimensions.
+- Avoid layout shifts.
+- Use optimized placeholders.
+- Display useful static fallback content when model loading fails.
+- Avoid blocking startup with external asset requests.
+
+Preserve the original performance targets.
+
+Report measured results rather than fabricated benchmark numbers.
+
+## 23. Accessibility and inclusive interaction
+
+Preserve and improve WCAG 2.2 AA-oriented accessibility.
+
+All essential functionality must remain available without:
+
+- WebGL.
+- Pointer hover.
+- Continuous animation.
+- Three-dimensional navigation.
+- High-performance GPU hardware.
+
+Provide:
+
+- Keyboard-operable controls.
+- Accessible HTML alternatives for 3D scenes.
+- Clearly labelled interaction controls.
+- Reduced-motion support.
+- Visible focus indicators.
+- Screen-reader-friendly descriptions.
+- Accessible image galleries.
+- Appropriate contrast.
+- Touch-friendly targets.
+- Meaningful loading and error announcements.
+
+Do not introduce inaccessible custom scrolling behavior.
+
+Do not use animation as the only way to communicate information.
+
+## 24. Mobile-first refinement
+
+Create a deliberately designed mobile experience rather than merely shrinking desktop layouts.
+
+Optimize:
+
+- Mobile hero composition.
+- Typography.
+- Gallery browsing.
+- Sticky navigation.
+- Touch controls.
+- Search.
+- Forms.
+- Interactive 3D modules.
+- Facility cards.
+- Timeline interactions.
+
+On mobile, reduce or replace visually expensive decorative effects when necessary.
+
+Do not sacrifice mobile responsiveness for desktop visual complexity.
+
+Verify layouts at 360, 390, 768, 1024, 1440 and 2560 pixels.
+
+Ensure no horizontal overflow, clipped menus or overlapping content.
+
+## 25. Preserve and complete backend functionality
+
+Retain the full functional backend established by the original master specification.
+
+Verify:
+
+- Firebase Authentication.
+- Google Sign-In.
+- Staff authorization.
+- Secure server-side sessions.
+- Firestore integration.
+- CMS.
+- Draft and published content separation.
+- Revision history.
+- Publishing and cache revalidation.
+- Staff management.
+- Enquiry management.
+- Careers management.
+- Application workflows.
+- Audit logs.
+- Search.
+- API validation.
+- Security controls.
+
+Do not convert genuine functionality into decorative demonstrations.
+
+If external credentials remain unavailable, implement and verify the integration path without inventing successful connection results.
+
+Do not use fake administrator authentication in production.
+
+Public visitors should not need to sign in to browse the website.
+
+Administrative access must remain authenticated and authorized.
+
+## 26. Vercel deployment compatibility
+
+Make the complete application suitable for deployment on Vercel.
+
+First identify the actual existing application framework.
+
+For a Next.js application:
+
+- Preserve the App Router.
+- Use native Next.js Route Handlers.
+- Preserve server rendering.
+- Use standard Vercel Next.js framework detection.
+- Do not configure an incorrect Vite output directory.
+- Do not force static export when runtime backend routes are required.
+- Ensure browser-dependent Three.js code is isolated from server execution.
+- Use the Node.js runtime for Firebase Admin-dependent server operations.
+- Ensure all server imports resolve correctly.
+- Ensure production builds succeed in a clean environment.
+
+If the existing AI Studio environment requires an alternative framework, document the actual architecture and provide its correct Vercel build and serverless routing configuration.
+
+Do not copy a generic vercel.json from an unrelated project.
+
+Only add Vercel configuration when genuinely necessary.
+
+Do not create unnecessary routing rewrites that intercept API routes or static assets.
+
+## 27. Production runtime requirements
+
+Remove dependencies on AI Studio-specific preview assumptions.
+
+Ensure the application does not require:
+
+- Hardcoded localhost API endpoints.
+- Temporary preview credentials.
+- AI Studio-specific absolute filesystem paths.
+- Persistent server-local storage.
+- A continuously running background Express process unless supported by the actual deployment architecture.
+- An AI Studio session to remain open.
+- Mandatory Gemini API access.
+
+Use relative application API URLs where appropriate.
+
+Validate environment configuration.
+
+Ensure production data is persisted in an appropriate database rather than local filesystem state.
+
+Keep service-account secrets server-side.
+
+Provide a complete .env.example with descriptions.
+
+Do not include actual secrets in the repository.
+
+Pin the package manager and deployment-compatible Node.js version.
+
+Commit the authoritative dependency lockfile.
+
+## 28. Firebase deployment configuration
+
+Prepare Firebase for external public deployment.
+
+Document:
+
+- Actual Firebase project ID.
+- Actual database ID where applicable.
+- Client configuration variables.
+- Server-only administrative configuration.
+- Google authentication provider requirements.
+- Firestore rules.
+- Firestore indexes.
+- Initial staff provisioning.
+- Exact authorized domain configuration.
+
+Do not assume a deployment hostname that does not yet exist.
+
+Once the final hostname is known, it must be added to Firebase Authorized domains.
+
+Do not disable Firebase authentication security to resolve domain authorization errors.
+
+Verify Google login failures provide clear, accurate feedback.
+
+Do not expose service-account credentials through NEXT_PUBLIC variables or client JavaScript.
+
+## 29. Public access configuration
+
+Prepare the public website for unrestricted visitor access at its approved production domain.
+
+The official production website must not require:
+
+- Vercel account authentication.
+- Preview deployment passwords.
+- IP allowlisting.
+- Share-link bypass tokens.
+- Developer authentication.
+
+Keep Firebase Google Sign-In for authorized administration.
+
+Keep all application-level authorization controls.
+
+Do not make administrative interfaces publicly accessible without authentication.
+
+Do not disable production security controls merely to make a deployment public.
+
+Prepare deployment documentation explaining how to configure public production access while retaining appropriate protection for development previews.
+
+Actual publication must occur only with authorization for the chosen hosting environment and final website content.
+
+School permission to use real assets does not automatically establish authorization to purchase services, collect personal data or officially represent the company.
+
+## 30. Commercial hosting requirements
+
+Ensure the application supports an appropriate Vercel hosting plan.
+
+Do not activate a paid subscription without explicit authorization.
+
+Vercel Hobby is intended for personal, non-commercial projects.
+
+A student demonstration may be eligible for non-commercial hosting, subject to the platform's terms.
+
+An official operational corporate website must use hosting appropriate for its commercial purpose.
+
+Document this distinction rather than silently assuming commercial usage is permitted on a free account.
+
+## 31. SEO and official identity
+
+Update SEO using verified institutional information.
+
+Implement:
+
+- Correct page titles.
+- Accurate meta descriptions.
+- Official approved logo in social metadata.
+- Real facility photography in appropriate social previews.
+- Canonical URLs.
+- Sitemap generation.
+- Robots configuration.
+- Accurate structured data.
+- Article metadata.
+- Institution-specific metadata.
+- Optimized social sharing images.
+
+Do not invent review ratings, awards, employee counts or business details.
+
+Do not use misleading organization schema.
+
+Keep preview deployments excluded from indexing.
+
+Enable production indexing only for approved public content.
+
+## 32. Privacy and operational readiness
+
+Review all website content and workflows before external publication.
+
+Ensure:
+
+- Photographs are used within granted permissions.
+- Identifiable students are not exposed beyond authorized publication.
+- No private information is embedded in images or metadata.
+- No sensitive credentials appear in source files.
+- Real enquiries and applications are securely stored.
+- Approved privacy notices are available before collecting real personal information.
+- Retention and deletion processes exist.
+- Administrative permissions remain restricted.
+- No synthetic records are represented as genuine operational information.
+
+Real assets and factual information should replace mock public content.
+
+Synthetic development fixtures may remain exclusively inside isolated testing environments.
+
+Do not silently mix synthetic records into production.
+
+## 33. Comprehensive final verification
+
+After completing the upgrade:
+
+1. Inspect all modified code.
+2. Install dependencies reproducibly.
+3. Execute TypeScript checks.
+4. Execute linting.
+5. Build the production application.
+6. Execute unit tests.
+7. Execute integration tests.
+8. Execute browser tests.
+9. Verify every public route.
+10. Verify backend API endpoints.
+11. Verify authentication and authorization.
+12. Verify CMS functionality.
+13. Verify enquiry and careers workflows.
+14. Verify all authentic images and logos.
+15. Verify external links.
+16. Verify Three.js interactions.
+17. Verify static fallback behavior.
+18. Verify reduced-motion behavior.
+19. Verify WebGL resource cleanup.
+20. Verify responsive layouts.
+21. Verify accessibility.
+22. Inspect browser console output.
+23. Measure performance where available.
+24. Correct actual defects.
+25. Rebuild and retest.
+26. Review Vercel deployment compatibility.
+
+Do not claim completion merely because the preview visually loads.
+
+Do not weaken tests or security controls to achieve successful results.
+
+## 34. Visual quality acceptance criteria
+
+The upgraded application must exhibit:
+
+- A distinctive modern visual identity.
+- Authentic official branding.
+- Genuine facility photography.
+- Refined editorial compositions.
+- Premium typography.
+- A cohesive enhanced emerald palette.
+- Purposeful motion.
+- Meaningful interactive Three.js experiences.
+- Smooth navigation.
+- Excellent mobile usability.
+- High-quality loading and fallback states.
+- Consistent interaction design.
+- Clear information hierarchy.
+- Strong accessibility.
+
+Reject generic template styling.
+
+Inspect the actual rendered website and refine visual problems.
+
+The final appearance should feel professionally art-directed rather than automatically assembled.
+
+## 35. Production acceptance criteria
+
+The application must be:
+
+- Fully exportable.
+- Reproducibly buildable.
+- Compatible with its selected Vercel architecture.
+- Free of unresolved critical deployment errors.
+- Publicly navigable without developer authentication.
+- Securely authenticated for administrative functions.
+- Correctly integrated with its configured backend.
+- Free of broken local image references.
+- Free of fabricated institutional claims.
+- Responsive across supported devices.
+- Functional without Three.js when required.
+- Appropriately configured for production data protection.
+
+Record any outstanding credentials, content approvals, permissions or hosting requirements as explicit release blockers.
+
+## 36. Documentation and final report
+
+Update:
+
+- README.md
+- docs/DESIGN_SYSTEM.md
+- docs/ARCHITECTURE.md
+- docs/CONTENT_SOURCES.md
+- docs/PROGRESS.md
+- docs/VERIFICATION_REPORT.md
+
+Create:
+
+- Asset provenance manifest.
+- Three.js performance and fallback documentation.
+- Vercel deployment guide.
+- Firebase production configuration guide.
+
+The final verification report must contain:
+
+- Authentic assets acquired.
+- Asset source URLs.
+- Information verified and corrected.
+- Remaining unavailable information.
+- Redesigned pages.
+- New interactive components.
+- Implemented Three.js scenes.
+- Performance optimizations.
+- Actual build results.
+- Actual test results.
+- Responsive verification.
+- Accessibility findings.
+- Security findings.
+- Vercel configuration.
+- Remaining deployment blockers.
+
+Distinguish verified facts from assumptions.
+
+Do not fabricate successful tests, downloads, measurements or deployment results.
+
+## 37. Final directive
+
+Transform the existing Stemfield Eduventures website into a genuinely premium, contemporary and immersive digital experience.
+
+Use real institutional photography.
+
+Use authentic authorized branding.
+
+Use fully verified real information wherever available.
+
+Implement meaningful Three.js interactions.
+
+Make motion exceptionally refined and smooth.
+
+Improve every public page rather than only the homepage.
+
+Preserve complete backend functionality.
+
+Ensure the application remains efficient, accessible, secure, maintainable and compatible with public production deployment.
+
+Do not deliver a government-style informational portal.
+
+Do not deliver a superficial visual mockup.
+
+Do not compromise essential functionality for visual effects.
+
+Do not artificially constrain the source-code length.
+
+Build the strongest possible integrated product, verify it, fix defects and retest.
+
+Begin the complete upgrade now.

@@ -1,0 +1,1998 @@
+# STEMFIELD EDUVENTURES PRIVATE LIMITED
+## Complete Full-Stack Website — Master Implementation Specification v2.0
+
+## 1. Primary objective
+
+Design, engineer, implement and verify a complete, premium, production-oriented corporate education website for Stemfield Eduventures Private Limited.
+
+You are acting as a multidisciplinary engineering team consisting of:
+
+- Senior software architects.
+- Full-stack engineers.
+- UI/UX designers.
+- Brand designers.
+- Database engineers.
+- Security engineers.
+- Accessibility specialists.
+- Quality assurance engineers.
+- DevOps engineers.
+
+This is not a request for a simple landing page, visual mockup, static prototype or demonstration consisting of disconnected components.
+
+Build the complete integrated application, including its public website, content management system, administrator authentication, institutional enquiries, career applications, educational showcases, search, database infrastructure and deployment configuration.
+
+Implement all functional requirements in this specification.
+
+Do not impose arbitrary limits on source code length, component count or implementation complexity. Use as much code as is genuinely necessary to achieve correctness, maintainability and exceptional quality.
+
+However, do not artificially inflate the codebase or create unnecessary abstractions.
+
+Quality, completeness, functionality, accuracy, security and performance take priority over implementation speed.
+
+## 2. Execution instructions
+
+If the original STEMFIELD_PROJECT_BLUEPRINT.md is attached, read it before implementation.
+
+This master prompt supersedes its earlier restrictions requiring the agent to stop after individual milestones. Preserve its substantive requirements, architecture, content policies and design philosophy.
+
+Implement the entire product in one continuous development workflow.
+
+Internally organize implementation into logical stages, but do not stop after each stage to request approval unless a genuine authorization, billing, credential or company-information blocker requires it.
+
+Use Google AI Studio's native full-stack capabilities.
+
+Do not merely explain what you intend to build. Create the actual application files, configure dependencies, implement functionality and run the application in the preview environment.
+
+Maintain persistent project progress so interrupted generation can resume from the existing implementation.
+
+Never regenerate working modules unnecessarily.
+
+## 3. Company identity and factual integrity
+
+Target organization:
+
+**Stemfield Eduventures Private Limited**
+
+Planning records identify:
+
+- Corporate name: Stemfield Eduventures Private Limited.
+- CIN: U85211MP2025PTC077921.
+- Location: Jabalpur, Madhya Pradesh, India.
+- Incorporation: July 2025.
+- Reported directors: Parv Surendrakumar Jaiswal and Supriya Parv Jaiswal.
+- Reported Stemfield Group founder and chairperson: Madhu Jaiswal.
+- Reported group origins: 2009.
+- Reported first school establishment: 2010.
+- Previously identified CBSE affiliation number: 1030708.
+
+These are research leads, not independently approved publication-ready claims.
+
+The exact incorporation date requires confirmation from official company documentation.
+
+Do not confuse the history of Stemfield Group with the incorporation history of Stemfield Eduventures Private Limited.
+
+Keep the following entities legally distinct:
+
+- Stemfield Eduventures Private Limited.
+- Stemfield Group of Education.
+- Smt. Madhu Surendra Adarsh Shikshan Samiti.
+- Stemfield Skill Education Services LLC in Dubai.
+
+Shared branding does not establish legal ownership or a parent–subsidiary relationship.
+
+Never invent corporate facts, achievements, revenue, employee counts, student counts, institutional partnerships, accreditations, awards, testimonials or leadership biographies.
+
+Do not invent official telephone numbers, email addresses or office locations.
+
+## 4. Existing educational ecosystem
+
+The previously researched public Stemfield ecosystem includes:
+
+1. Stemfield International School — Vijay Nagar.
+2. Stemfield International School — Baldeobagh.
+3. Stemfield Sports Academy.
+4. Stemfield Innovation Hub.
+5. Stemfield English Academy.
+
+Reference sources:
+
+- https://stemfield.com/
+- https://stemfield.com/home
+- https://baldeobagh.stemfield.com/
+- https://ssa.stemfield.com/
+- https://stemfieldlabs.com/
+- https://www.mca.gov.in/
+- https://saras.cbse.gov.in/
+
+Verify relevant content against these references where browsing is available.
+
+Do not conduct broad, redundant company research.
+
+Potential educational categories include:
+
+- School education.
+- STEM education.
+- Robotics.
+- Artificial intelligence.
+- Programming.
+- Aerospace education.
+- Electronics.
+- Experiential learning.
+- Teacher development.
+- Curriculum design.
+- Institutional laboratory solutions.
+- Sports education.
+- English communication.
+
+Clearly distinguish offerings advertised by associated initiatives from services confirmed to belong to Stemfield Eduventures Private Limited.
+
+Do not present potential offerings as approved corporate commercial services without evidence.
+
+Create a structured content provenance manifest containing:
+
+- Content identifier.
+- Claim.
+- Associated legal entity or brand.
+- Source URL.
+- Verification date.
+- Verification status.
+- Publication approval status.
+- Media usage permissions where applicable.
+
+Support content states:
+
+- Unverified.
+- Source verified.
+- Approved.
+- Rejected.
+
+The preview may present explicitly labelled research-backed concept content.
+
+Official publication must use approved content exclusively.
+
+## 5. Product positioning
+
+Build a corporate digital headquarters rather than another conventional school admissions website.
+
+The platform should serve:
+
+- Educational institutions.
+- School owners.
+- Institutional partners.
+- Educators.
+- Prospective collaborators.
+- Parents.
+- Students exploring opportunities.
+- Job applicants.
+- Authorized company staff.
+
+The website must communicate:
+
+- Academic credibility.
+- Educational innovation.
+- Technological sophistication.
+- Institutional professionalism.
+- Long-term educational vision.
+
+Visitors should be able to understand the organization, discover its ecosystem, explore relevant solutions and initiate institutional enquiries without creating an account.
+
+Existing school websites should retain their school-specific admissions responsibilities.
+
+## 6. Creative direction
+
+Design concept:
+
+**FIELDS OF POSSIBILITY**
+
+Proposed corporate tagline:
+
+**Education beyond boundaries.**
+
+Design philosophy:
+
+Academic excellence × technological innovation × corporate sophistication.
+
+The website should resemble a premium contemporary educational organization combined with a serious technology company.
+
+Take inspiration from:
+
+- Swiss editorial design.
+- Contemporary architectural publications.
+- Premium university websites.
+- Established international educational organizations.
+- Modern engineering and research institutions.
+- Refined corporate brand experiences.
+
+Do not copy existing websites.
+
+Create an original, coherent and visually distinctive design.
+
+Avoid the generic appearance of AI-generated websites.
+
+Specifically avoid:
+
+- Excessive purple gradients.
+- Neon futuristic styling.
+- Unnecessary glassmorphism.
+- Repetitive floating cards.
+- Generic stock-template compositions.
+- Excessive rounded rectangles.
+- Oversized shadows.
+- Decorative badges everywhere.
+- Random animated particles.
+- Scroll hijacking.
+- Gaming-style interfaces.
+- Artificial visual complexity.
+
+Every visual element must have a purpose.
+
+## 7. Color system
+
+Implement centralized semantic design tokens.
+
+Primary palette:
+
+- Stemfield Green: #176246
+- Deep Evergreen: #102C25
+- Warm Ivory: #F7F6F0
+- Graphite: #172521
+- Muted Sage: #DDE8DF
+- Heritage Gold: #B89A5A
+- White: #FFFFFF
+
+Use warm ivory as the primary light background.
+
+Use deep evergreen for hero sections, important feature sections and selected dark surfaces.
+
+Use Stemfield Green for primary actions, navigation states and brand accents.
+
+Use heritage gold sparingly for decorative lines, geometric details and highlights.
+
+Do not use low-contrast gold text on ivory backgrounds.
+
+Create semantic tokens for foregrounds, backgrounds, borders, muted surfaces, hover states, active states, focus rings, disabled states and feedback colors.
+
+Do not scatter hardcoded color values across the application.
+
+The palette is proposed corporate branding, not a verified official identity manual.
+
+If an approved company logo is unavailable, create a refined typographic wordmark and label it as provisional branding. Do not fabricate an official logo or alter existing official brand assets.
+
+## 8. Typography
+
+Use:
+
+- Manrope for display typography and headings.
+- Source Sans 3 for body text and interface typography.
+
+Use licensed locally hosted fonts where possible.
+
+Include suitable fallbacks and font licensing documentation.
+
+Do not make application startup or production builds depend on external font requests.
+
+Typography targets:
+
+- Desktop hero headings: 72–88px.
+- Mobile hero headings: 40–48px.
+- Desktop page headings: 56–64px.
+- Mobile page headings: 36–42px.
+- Desktop section headings: 36–48px.
+- Mobile section headings: 28–34px.
+- Card headings: 20–26px.
+- Desktop body text: 17–18px.
+- Mobile body text: 16px.
+- Navigation text: 14–16px.
+
+Use fluid sizing through CSS clamp().
+
+Establish intentional letter spacing, line heights, paragraph widths and visual hierarchy.
+
+Keep semantic heading levels independent of their visual styling.
+
+Typography should feel confident, spacious and exceptionally readable.
+
+## 9. Responsive design system
+
+Build a reusable design system rather than styling every page independently.
+
+Layout guidelines:
+
+- Maximum content width: 1440px.
+- Desktop layout: 12-column grid.
+- Tablet layout: 8-column grid.
+- Mobile layout: 4-column grid.
+- Desktop horizontal gutters: 48–80px.
+- Tablet gutters: 24–32px.
+- Mobile gutters: 20px.
+- Desktop section spacing: 96–120px.
+- Mobile section spacing: 56–72px.
+- Standard card radii: 12–16px.
+- Interactive touch targets: at least 44 × 44px.
+
+Support viewport widths of:
+
+360, 390, 768, 1024, 1440 and 2560 pixels.
+
+Maintain sensible content proportions on ultra-wide and 4K displays.
+
+Create reusable components for:
+
+- Buttons and links.
+- Cards.
+- Typography.
+- Containers and sections.
+- Responsive grids.
+- Form inputs.
+- Text areas.
+- Select fields.
+- Checkboxes.
+- Accessible dialogs.
+- Accordions.
+- Tooltips.
+- Alerts.
+- Skeletons.
+- Loading indicators.
+- Empty states.
+- Breadcrumbs.
+- Pagination.
+- Tables.
+- Status indicators.
+- Navigation menus.
+
+Use native HTML semantics where possible.
+
+Do not use global overflow suppression to conceal layout bugs.
+
+## 10. Signature visual motif
+
+Create an original procedural SVG visual language inspired by engineering, discovery and educational exploration.
+
+Possible geometric elements include:
+
+- Orbital curves.
+- Intersecting circles.
+- Fine engineering grids.
+- Mathematical constructions.
+- Technical line drawings.
+- Geometric networks.
+- Restrained heritage-gold details.
+
+Use this motif selectively across hero sections and innovation content.
+
+It must remain lightweight, responsive and visually sophisticated.
+
+Prefer SVG and CSS over a heavy 3D rendering engine.
+
+Do not introduce WebGL or Three.js merely for decoration.
+
+The motif should contribute to a recognizable corporate identity.
+
+## 11. Motion and interaction
+
+Implement refined, purposeful motion.
+
+Animation durations:
+
+- Button feedback: 120–180ms.
+- Card interactions: 180–240ms.
+- Navigation menus: 200–250ms.
+- Scroll reveals: 400–600ms.
+- Hero entrances: 600–900ms.
+
+Use transforms and opacity where practical.
+
+Motion must never interfere with navigation, readability or input responsiveness.
+
+Respect prefers-reduced-motion.
+
+Content must remain visible if animation scripts fail.
+
+Avoid unnecessary continuous animations, custom cursors, autoplay audio, intrusive video backgrounds and expensive scroll listeners.
+
+Use Motion only where it provides meaningful functionality beyond CSS.
+
+## 12. Application architecture and technology
+
+Use a modular full-stack architecture.
+
+Preferred stack:
+
+- Next.js App Router.
+- React.
+- TypeScript with strict mode.
+- Tailwind CSS.
+- Lucide React.
+- CSS transitions and selective Motion.
+- Firebase Authentication.
+- Firebase Cloud Firestore.
+- Firebase Admin SDK.
+- Next.js Route Handlers.
+- Zod.
+- Vitest.
+- Playwright.
+- axe-core.
+- ESLint.
+- Node.js 22 LTS target.
+- pnpm.
+- GitHub Actions.
+- Vercel-compatible deployment.
+
+Resolve mutually compatible stable dependency versions.
+
+Do not use experimental packages without a documented necessity.
+
+Prefer a single Next.js application with integrated backend routes.
+
+Do not create a redundant Express server unless the AI Studio runtime genuinely requires a separate server adapter.
+
+Preserve Next.js server rendering and SEO functionality.
+
+If AI Studio's package manager or runtime differs from the preferred local development environment, adapt only what is necessary for compatibility, document the exact differences and retain a reproducible export.
+
+Use one authoritative dependency lockfile rather than incompatible competing lockfiles.
+
+Do not replace Next.js with a client-only SPA merely because it is easier to generate.
+
+If a verified platform constraint makes Next.js impossible, document it and implement an equivalent server-rendered architecture rather than silently sacrificing the requirements.
+
+## 13. Repository architecture
+
+Organize the application approximately as follows:
+
+```text
+Stemfield-Eduventures/
+  src/
+    app/
+      (public)/
+      admin/
+      api/
+    components/
+      ui/
+      layout/
+      typography/
+      brand/
+      motion/
+    features/
+    server/
+      auth/
+      repositories/
+      services/
+      security/
+      caching/
+    lib/
+    schemas/
+    types/
+    content/
+    styles/
+  public/
+    images/
+    fonts/
+    brand/
+  tests/
+    unit/
+    integration/
+    e2e/
+  docs/
+    PROJECT_BLUEPRINT.md
+    REQUIREMENTS.md
+    DESIGN_SYSTEM.md
+    ARCHITECTURE.md
+    CONTENT_SOURCES.md
+    ROADMAP.md
+    PROGRESS.md
+    VERIFICATION_REPORT.md
+  .github/
+    workflows/
+      ci.yml
+  .env.example
+  .gitignore
+  package.json
+  dependency-lockfile
+  next.config.ts
+  tsconfig.json
+  firestore.rules
+  firestore.indexes.json
+  firebase.json
+  README.md
+```
+
+Use feature-oriented modularization.
+
+Keep server-only services separate from client components.
+
+Do not place the entire application in one giant component.
+
+Avoid circular dependencies, duplicate business logic, unused code and redundant abstraction layers.
+
+## 14. Navigation architecture
+
+Implement a professional sticky public header.
+
+Navigation includes:
+
+- Home.
+- About.
+- Ecosystem.
+- Solutions.
+- Innovation.
+- Insights.
+- Careers.
+- Contact.
+
+Primary CTA:
+
+**Partner with us**
+
+Use accessible grouped navigation where appropriate.
+
+Implement a polished mobile navigation drawer or full-screen menu.
+
+Support:
+
+- Keyboard navigation.
+- Escape-to-close.
+- Focus containment and restoration.
+- Background scroll locking.
+- Correct expanded states.
+- Active-page indicators.
+- Automatic closure after navigation.
+- Correct behavior when changing viewport size.
+
+Provide a comprehensive corporate footer with real internal links and verified external links.
+
+Do not include invented contact details.
+
+Use a centralized typed navigation registry.
+
+Public visitors must be able to browse all published public pages without Firebase authentication.
+
+## 15. Flagship homepage
+
+Build a complete flagship homepage with carefully composed visual sections.
+
+### Hero
+
+Create a sophisticated evergreen hero with large editorial typography.
+
+Headline:
+
+**Education beyond boundaries.**
+
+Supporting message should communicate the proposed educational vision without making unsupported claims.
+
+Include:
+
+- Primary ecosystem exploration action.
+- Secondary institutional partnership action.
+- Signature geometric SVG composition.
+- Restrained motion.
+- Optional approved photography if available.
+
+Do not make the hero a generic centered heading over a gradient.
+
+Use a distinctive asymmetric editorial composition.
+
+### Corporate purpose
+
+Introduce the proposed organizational vision.
+
+Present learning, discovery, innovation and opportunity through concise, meaningful content.
+
+### Educational ecosystem
+
+Showcase the known educational initiatives using an elegant responsive directory.
+
+Each card should provide meaningful context and link to its detailed profile.
+
+### Educational solutions
+
+Present source-backed educational technology categories and institutional offerings.
+
+Include contextual solution exploration links.
+
+### Innovation showcase
+
+Create a prominent dark feature section presenting technical learning, robotics and experiential innovation.
+
+Use attractive engineering-inspired visualizations.
+
+### Achievements
+
+Display achievements or statistics only when approved source-backed information exists.
+
+Omit this section if approved data is unavailable.
+
+Never invent impressive numbers.
+
+### Latest insights
+
+Display genuinely published news, events and articles.
+
+Use a meaningful empty state or omit the section when there is no approved content.
+
+### Partnership CTA
+
+Create a compelling, professional closing section inviting institutions to explore collaboration.
+
+### Footer
+
+Provide the complete corporate navigation and appropriate disclosures.
+
+The homepage should tell a coherent story rather than resemble a collection of unrelated sections.
+
+## 16. Corporate About page
+
+Route: /about
+
+Implement:
+
+- Corporate introduction.
+- Proposed or approved mission and vision.
+- Values.
+- Organizational history.
+- Interactive accessible timeline.
+- Approved leadership profiles.
+- Corporate identity information.
+- Partnership CTA.
+
+Distinguish proposed messaging from official corporate statements.
+
+Distinguish the reported group history from the target company's legal history.
+
+Do not generate fictional portraits or leadership biographies.
+
+Where necessary, omit unavailable leadership content rather than fabricating it.
+
+## 17. Educational ecosystem
+
+Routes:
+
+- /ecosystem
+- /ecosystem/[slug]
+
+Implement:
+
+- Searchable institution and initiative directory.
+- Category filters.
+- Responsive cards.
+- Detailed profile pages.
+- Approved descriptions.
+- Approved images or labelled illustrative graphics.
+- Verified external website links.
+- Contextual navigation to related content.
+
+Maintain clear distinctions between associated brands and confirmed corporate entities.
+
+Filters should support keyboard interaction and meaningful empty states.
+
+Where practical, synchronize filter state with the URL.
+
+Unknown slugs must return genuine HTTP 404 responses.
+
+## 18. Educational solutions
+
+Routes:
+
+- /solutions
+- /solutions/[slug]
+
+Build a structured, filterable educational solutions catalog.
+
+Potential categories:
+
+- Robotics.
+- AI and machine learning education.
+- Programming.
+- Aerospace.
+- Electronics.
+- STEM laboratories.
+- Curriculum development.
+- Teacher training.
+- Experiential learning.
+
+Use the content provenance requirements before attributing these offerings to specific entities.
+
+Each solution detail should support:
+
+- Overview.
+- Educational objectives.
+- Intended audiences.
+- Relevant implementation approaches.
+- Approved associated initiatives.
+- Related solutions.
+- Contextual institutional enquiry action.
+
+Do not invent prices, certifications, program duration or guaranteed learning outcomes.
+
+## 19. Innovation showcase
+
+Routes:
+
+- /innovation
+- /innovation/[slug]
+
+Create a visually impressive, educationally meaningful technology showcase.
+
+Implement:
+
+- Project and initiative directory.
+- Category filtering.
+- Approved project details.
+- Responsive galleries.
+- Accessible lightboxes.
+- Technical illustrations.
+- Interactive educational diagrams.
+- Textual explanations of visualizations.
+- Related project navigation.
+
+Create several original illustrative STEM modules, such as:
+
+- A conceptual robotics sensing-and-control flow.
+- An interactive aerospace lift illustration.
+- An educational electronic circuit representation.
+- A simplified AI perception pipeline.
+- A mathematical geometric visualization.
+
+These modules are original educational demonstrations, not evidence of actual Stemfield projects.
+
+Clearly distinguish illustrative learning modules from verified institutional achievements.
+
+Ensure interactions work using keyboard controls and provide useful static alternatives.
+
+Prefer efficient SVG and CSS implementations.
+
+## 20. Partnerships
+
+Route: /partnerships
+
+Build a professional B2B partnership experience.
+
+Include:
+
+- Institutional collaboration introduction.
+- Proposed partnership categories.
+- Educational solutions integration.
+- Collaboration process.
+- Frequently asked questions based on approved information.
+- Institutional enquiry form.
+
+The form should support appropriate fields such as:
+
+- Contact name.
+- Organization.
+- Professional role.
+- Email.
+- Optional telephone number.
+- Enquiry category.
+- Message.
+- Relevant solution.
+- Required privacy acknowledgement when applicable.
+
+Validate on the client for usability and on the server for security.
+
+Successful submissions must receive an opaque unique reference number.
+
+Do not fabricate successful submissions if persistence fails.
+
+Live submission must remain disabled until company authorization, approved privacy notice, retention policy and abuse protection are configured.
+
+Provide a clearly separated synthetic demonstration mode.
+
+## 21. Contact page
+
+Route: /contact
+
+Implement:
+
+- Verified contact information where available.
+- Enquiry categories.
+- Contact form.
+- Relevant navigation links.
+- Accurate submission feedback.
+- Enquiry reference number after successful persistence.
+- Location information only when verified.
+
+Do not invent an address or map pin.
+
+Do not require a paid Google Maps API.
+
+If no verified direct contact channel exists, present an honest unavailable state rather than redirecting enquiries to an unrelated business.
+
+## 22. Insights and news
+
+Routes:
+
+- /insights
+- /insights/[slug]
+
+Implement a premium editorial publishing experience.
+
+Support:
+
+- Published articles.
+- Events.
+- Announcements.
+- Categories.
+- Search.
+- Filters.
+- Publication dates.
+- Responsive article layouts.
+- Related content.
+- Accessible sharing functionality.
+- SEO metadata.
+- Proper article canonical URLs.
+
+Events should support actual date and venue information, when approved.
+
+Handle past, upcoming and cancelled events correctly.
+
+Do not generate fictional news articles or present synthetic announcements as real company activity.
+
+Use labelled demonstration records only in isolated preview environments.
+
+## 23. Careers
+
+Routes:
+
+- /careers
+- /careers/[slug]
+
+Implement:
+
+- Career opportunities introduction.
+- Vacancy listing.
+- Department and location filters.
+- Job details.
+- Vacancy status.
+- Accessible structured application form.
+- Application confirmation and reference number.
+
+Only approved vacancies may appear as genuine job openings.
+
+If none exist, display a professional no-openings state.
+
+Applications may collect necessary adult applicant contact information and structured professional information.
+
+Do not collect identity documents, sensitive personal records, children's data or CV file uploads in the initial release.
+
+Reject applications for closed or nonexistent vacancies on the server.
+
+Real application collection requires explicit company authorization and approved privacy policies.
+
+## 24. Global search
+
+Route: /search
+
+Create functional site-wide search.
+
+Search public published content across:
+
+- Institutions.
+- Solutions.
+- Innovation showcases.
+- Articles.
+- Events.
+- Vacancies.
+- Public corporate content.
+
+Support:
+
+- Search query normalization.
+- Relevant result ranking.
+- Category filters.
+- Result snippets.
+- URL-based search state.
+- Pagination or bounded result counts.
+- Loading states.
+- Empty states.
+- Accessible keyboard interaction.
+
+Never search or expose private enquiries, applications, administrator records or unpublished drafts.
+
+Use a bounded, efficient search implementation suitable for the expected content size.
+
+Do not introduce a mandatory external paid search service.
+
+## 25. Public legal pages
+
+Routes:
+
+- /privacy
+- /terms
+
+Implement the page structure and integration needed for approved legal content.
+
+Do not claim that generated legal text is official or legally reviewed.
+
+If company-approved policies are unavailable, clearly identify the content as provisional and block live personal-data collection.
+
+Do not fabricate company registration details, data retention commitments or legal guarantees.
+
+Include accurate preview disclosures where necessary.
+
+## 26. Rendering and caching
+
+Use React Server Components by default.
+
+Use client components only for interactive behavior.
+
+Public pages should use static generation, incremental regeneration or cached server reads where suitable.
+
+Target fallback public-content revalidation interval: one hour.
+
+Publishing updated content should invalidate affected public caches.
+
+Admin pages must use dynamic authenticated rendering.
+
+Private responses must be uncached.
+
+Never include authentication tokens, drafts, private submissions or administrator data in shared public caches.
+
+Avoid loading entire database collections on every request.
+
+Use pagination, bounded queries and appropriate Firestore indexes.
+
+Ensure public pages support direct navigation, browser refresh and back/forward navigation.
+
+## 27. Firebase integration
+
+Use Google AI Studio's native Firebase integration where appropriate.
+
+Implement Firebase Authentication and Cloud Firestore.
+
+Use the actual configured Firebase project and database identifiers.
+
+Do not assume the default Firestore database is available if the platform provisions a named database.
+
+Separate development, preview and production configuration.
+
+Use the Firebase Admin SDK for privileged server-side operations.
+
+Never expose service-account credentials or administrative secrets to browser code.
+
+Use environment variables and AI Studio's secrets facilities.
+
+Do not commit secrets to source control.
+
+Do not enable paid services automatically.
+
+If privileged Firebase credentials require user authorization, implement the complete integration, document the configuration requirements and use the safe preview mode until authorization is provided.
+
+Do not replace real authentication with a client-side role selector.
+
+## 28. Environment configuration
+
+Implement explicit environment modes:
+
+- Local development.
+- Isolated preview.
+- Production.
+
+Provide validated environment variables through Zod.
+
+Include a documented .env.example.
+
+Separate browser-accessible Firebase client configuration from server-only administrative credentials.
+
+Validate required production configuration and fail safely if it is absent.
+
+Do not silently switch production to synthetic data.
+
+Production live forms must be disabled by default until authorized configuration is complete.
+
+The public website should still render approved static or cached content if optional services are temporarily unavailable.
+
+Preview mode must be visibly identified as an unofficial concept or test environment when company approval is pending.
+
+Provide a functional synthetic demonstration environment.
+
+Any demo storage must be isolated from production, accurately describe its persistence limitations and never accept or import real personal data.
+
+Demo administrator functionality must operate exclusively on isolated synthetic data and must never grant production permissions.
+
+## 29. Database architecture
+
+Implement typed Firestore repositories and validated schemas.
+
+The database architecture must support:
+
+- contentDrafts
+- publishedContent
+- contentRevisions
+- institutions
+- solutions
+- projects
+- articles
+- events
+- jobs
+- enquiries
+- applications
+- media
+- staff
+- auditLogs
+- rateLimits
+- settings
+
+Avoid duplicating canonical data unnecessarily.
+
+Separate editable drafts from public published snapshots.
+
+Use server-generated timestamps.
+
+Implement stable document identifiers and validated slugs.
+
+Content records should include:
+
+- ID.
+- Type.
+- Slug.
+- Title.
+- Summary.
+- Structured content blocks.
+- Status.
+- Revision number.
+- SEO title.
+- SEO description.
+- Optional approved image reference.
+- Provenance records.
+- Created timestamp.
+- Updated timestamp.
+- Publication timestamp.
+- Authorized editor identifier.
+
+Use validated content blocks supporting:
+
+- Headings.
+- Paragraphs.
+- Lists.
+- Images.
+- Quotations.
+- Statistics.
+- Calls to action.
+- Approved interactive module references.
+
+Do not allow arbitrary executable HTML or JavaScript.
+
+## 30. Authentication and authorization
+
+Implement Google Sign-In for authorized staff using Firebase Authentication.
+
+Authentication flow:
+
+1. Staff member signs in with Google.
+2. Firebase provides an ID token.
+3. Server verifies the ID token.
+4. Server validates verified identity and relevant session conditions.
+5. Server checks the protected staff registry.
+6. Server establishes a secure HTTP-only session cookie.
+7. Every privileged operation independently checks session validity and authorization.
+
+Use appropriate:
+
+- Secure cookies.
+- SameSite settings.
+- Session expiration.
+- Session revocation.
+- CSRF protection.
+- Origin checks.
+- Authorization checks.
+- Cache controls.
+
+Never trust client-side role values.
+
+Never automatically grant administrator privileges to newly registered accounts.
+
+Do not hardcode personal email addresses as administrators.
+
+Provide a controlled, explicit first-administrator provisioning process.
+
+Reject unauthorized access with appropriate HTTP status codes.
+
+Public website access must not require Google Sign-In.
+
+## 31. Role-based access control
+
+Support three roles.
+
+### Visitor
+
+- Browse published content.
+- Search public content.
+- Submit authorized forms.
+- No staff access.
+
+### Editor
+
+- Create and modify drafts.
+- View permitted content revisions.
+- Manage permitted draft metadata.
+- No unauthorized publishing.
+- No staff administration.
+- No unauthorized access to private enquiries or applications.
+
+### Administrator
+
+- Manage and publish content.
+- Restore and archive content.
+- Manage enquiries and applications.
+- Manage approved vacancies.
+- Manage media references.
+- Manage staff.
+- View audit logs.
+- Manage approved settings.
+
+Prevent privilege escalation.
+
+Prevent removal or demotion of the last active administrator.
+
+Authorize every privileged server-side service operation, not merely page navigation.
+
+Firebase Admin SDK bypasses Firestore security rules, so server-side authorization is mandatory.
+
+Configure Firestore rules to deny direct browser access to private records.
+
+Do not deploy permissive test rules to production.
+
+## 32. Administrator portal
+
+Implement a complete, polished operational dashboard.
+
+Routes:
+
+- /admin
+- /admin/login
+- /admin/content
+- /admin/institutions
+- /admin/solutions
+- /admin/articles
+- /admin/events
+- /admin/enquiries
+- /admin/careers
+- /admin/media
+- /admin/users
+- /admin/audit
+- /admin/settings
+
+Use a distinct compact administrative design derived from the corporate design tokens.
+
+Include:
+
+- Responsive sidebar.
+- Dashboard overview.
+- Actual record counts.
+- Recent authorized activity.
+- Content management tables.
+- Search and filtering.
+- Pagination.
+- Draft status indicators.
+- Revision details.
+- Enquiry management.
+- Application management.
+- Staff management.
+- Audit history.
+- Settings.
+
+Dashboard metrics must come from real authorized data or explicitly labelled synthetic fixtures.
+
+Do not display fabricated operational analytics.
+
+Use confirmation dialogs for destructive actions.
+
+Provide meaningful loading, error, permission-denied and empty states.
+
+Admin routes must never expose private information to unauthenticated visitors.
+
+## 33. Complete content management system
+
+Implement a functional structured content editor.
+
+Support:
+
+- Creating content.
+- Editing drafts.
+- Previewing draft content.
+- Validating content.
+- Reviewing changes.
+- Publishing approved content.
+- Unpublishing or archiving.
+- Revision history.
+- Restoring previous approved revisions.
+- SEO management.
+- Source provenance management.
+- Approved media references.
+
+Publication must use an atomic database transaction where appropriate.
+
+Prevent lost updates through revision preconditions.
+
+If another editor updates a record, return an explicit conflict rather than silently overwriting changes.
+
+Publishing should:
+
+1. Verify administrator authorization.
+2. Validate content and provenance.
+3. Validate publication approval status.
+4. Verify revision preconditions.
+5. Create the public snapshot.
+6. Save revision history.
+7. Create an audit record.
+8. Commit the transaction.
+9. Revalidate affected public caches.
+
+Handle cache invalidation failures honestly.
+
+A cache invalidation failure after successful database commit must not falsely report that the publication transaction failed.
+
+Support retrying invalidation.
+
+Restoring content must create a new audited revision rather than erase history.
+
+All public content should use the published snapshot exclusively.
+
+## 34. Enquiry management
+
+Implement the complete enquiry lifecycle:
+
+Received → Under review → Contacted → Resolved → Archived.
+
+Validate status transitions on the server.
+
+Support:
+
+- Unique receipt identifiers.
+- Submission timestamps.
+- Category filters.
+- Search.
+- Pagination.
+- Authorized administrative notes.
+- Status updates.
+- Audit records.
+- Retention and deletion operations.
+
+Prevent unauthorized retrieval of private records.
+
+Do not create a public lookup API exposing enquiries by reference number.
+
+Implement idempotency to prevent duplicate submissions during retries.
+
+If submission persistence fails, report an accurate error and provide a safe retry mechanism.
+
+Only collect necessary information.
+
+## 35. Careers administration
+
+Implement authorized vacancy management.
+
+Support:
+
+- Creating vacancy drafts.
+- Editing job descriptions.
+- Publishing approved vacancies.
+- Closing vacancies.
+- Archiving vacancies.
+- Managing received applications.
+- Updating application status.
+- Reviewing permitted structured application information.
+- Retention and deletion operations.
+- Audit history.
+
+Do not expose applicant information publicly.
+
+Do not permit application submission to closed vacancies.
+
+Use accurate status indicators and confirmation messages.
+
+## 36. Media management
+
+Use approved versioned website media initially.
+
+Support management of:
+
+- Image references.
+- Alternative text.
+- Captions.
+- Attribution.
+- Licensing.
+- Usage permission.
+- Related content.
+
+Store approved media assets in the repository where practical.
+
+Use optimized image formats, responsive sizes and lazy loading.
+
+Do not introduce mandatory paid cloud storage.
+
+Direct file upload infrastructure is outside the initial scope.
+
+Do not create a fake upload button that only records a filename.
+
+Do not use copyrighted images without appropriate permission.
+
+Do not present generated illustrations as photographs of actual Stemfield facilities.
+
+Avoid identifiable photographs of children without suitable authorization.
+
+If approved photographs are unavailable, use attractive original abstract or educational illustrations with accurate descriptions.
+
+## 37. Backend API
+
+Implement complete server-side routes covering at least:
+
+```text
+GET    /api/health
+GET    /api/search
+POST   /api/enquiries
+POST   /api/applications
+POST   /api/auth/session
+DELETE /api/auth/session
+GET    /api/admin/content
+POST   /api/admin/content
+PATCH  /api/admin/content/[id]
+POST   /api/admin/content/[id]/publish
+POST   /api/admin/content/[id]/restore
+GET    /api/admin/enquiries
+GET    /api/admin/applications
+GET    /api/admin/audit
+```
+
+Implement additional authenticated endpoints needed for:
+
+- Content archiving.
+- Vacancy management.
+- Application management.
+- Enquiry status transitions.
+- Staff administration.
+- Media reference management.
+- Settings.
+- Cache invalidation retry.
+
+Use consistent response contracts.
+
+Success:
+
+```json
+{
+  "ok": true,
+  "data": {},
+  "requestId": "unique-request-id"
+}
+```
+
+Error:
+
+```json
+{
+  "ok": false,
+  "error": {
+    "code": "VALIDATION_ERROR",
+    "message": "Invalid submission."
+  },
+  "requestId": "unique-request-id"
+}
+```
+
+Use appropriate HTTP statuses.
+
+Validate request bodies, parameters and query strings.
+
+Limit request sizes.
+
+Use sanitized errors.
+
+Never return internal stack traces, credentials or private infrastructure details.
+
+Health endpoints must accurately report application status without exposing secrets.
+
+## 38. Security engineering
+
+Apply defense-in-depth throughout the application.
+
+Address:
+
+- Broken access control.
+- Authentication bypass.
+- Privilege escalation.
+- Cross-site scripting.
+- CSRF.
+- Injection.
+- Unsafe redirects.
+- Unrestricted request sizes.
+- Insecure direct object references.
+- Private data leakage.
+- Session fixation.
+- Dependency vulnerabilities.
+- Duplicate submissions.
+- Concurrent update conflicts.
+- Automated form abuse.
+
+Use Zod or equivalent validated schemas on all untrusted inputs.
+
+Sanitize Markdown output.
+
+Do not enable arbitrary HTML rendering.
+
+Use appropriate security response headers and a compatible content security policy.
+
+Avoid permissive wildcard CORS configurations.
+
+Implement shared server-side rate limits suitable for serverless deployments.
+
+Use bot-protection abstractions with a production-approved mechanism before enabling live forms.
+
+In-memory rate limiting alone is not sufficient for production.
+
+Never log sensitive enquiry or application payloads.
+
+Use minimal operational audit metadata.
+
+Ensure secrets are ignored by version control.
+
+Never weaken security controls to make preview functionality appear operational.
+
+## 39. Accessibility
+
+Target WCAG 2.2 AA.
+
+Implement:
+
+- Semantic HTML.
+- Logical headings.
+- Document language.
+- Accessible landmarks.
+- Skip-to-content links.
+- Keyboard navigation.
+- Visible focus indicators.
+- Appropriate contrast.
+- Proper form labels.
+- Accessible error messages.
+- Screen-reader announcements.
+- Reduced-motion support.
+- Accessible dialogs.
+- Accessible navigation.
+- Meaningful alternative text.
+- Keyboard-operable galleries and interactive diagrams.
+- Usability at increased zoom and text sizes.
+
+Use accessible alternatives for graphical educational content.
+
+Do not depend exclusively on color to convey information.
+
+Test using axe-core and manual keyboard checks.
+
+Do not claim complete WCAG compliance solely from automated test results.
+
+## 40. SEO and discoverability
+
+Implement comprehensive SEO for public pages.
+
+Support:
+
+- Unique page titles.
+- Meaningful descriptions.
+- Canonical URLs.
+- Open Graph metadata.
+- Social sharing metadata.
+- Dynamic metadata for published content.
+- Sitemap generation.
+- Robots configuration.
+- Accurate structured data.
+- Semantic content.
+- Proper HTTP 404 responses.
+
+Only include published approved content in the official production sitemap.
+
+Exclude administrator routes, private content, drafts, preview environments and development showcases.
+
+Use noindex on unofficial preview deployments.
+
+Never invent structured data for awards, reviews, ratings or business locations.
+
+Do not rely on client-side JavaScript alone to provide essential public content.
+
+## 41. Performance engineering
+
+Optimize for real performance, not cosmetic benchmark claims.
+
+Targets:
+
+- Lighthouse mobile performance: 90 or above on representative public pages.
+- Largest Contentful Paint: at most 2.5 seconds.
+- Interaction to Next Paint: at most 200 milliseconds.
+- Cumulative Layout Shift: at most 0.1.
+
+Core Web Vitals field targets apply at the 75th percentile when sufficient real-user measurements exist.
+
+Distinguish lab measurements from field data.
+
+Implement:
+
+- Server-first rendering.
+- Code splitting.
+- Selective lazy loading.
+- Optimized images.
+- Local font assets.
+- Reserved image dimensions.
+- Efficient CSS.
+- Minimal client JavaScript.
+- Appropriate caching.
+- Bounded database queries.
+- Optimized SVG.
+- Efficient animations.
+- Deferred nonessential interactions.
+
+Avoid unnecessary libraries.
+
+Do not introduce heavy dependencies for simple functionality.
+
+Investigate measured bottlenecks and correct their causes.
+
+## 42. Infrastructure and cost controls
+
+The website must not require Gemini API calls to operate.
+
+Google AI Studio is the development tool, not a mandatory runtime AI dependency.
+
+Do not add an AI chatbot or AI-generated live content.
+
+Do not require paid external APIs.
+
+Use the Firebase no-cost allowance where appropriate.
+
+Do not activate billing plans, paid cloud services or commercial hosting subscriptions without authorization.
+
+Avoid Cloud Storage for Firebase unless explicitly approved.
+
+Use repository-based media for the initial implementation.
+
+The finished application should support a portable deployment to Vercel or another compatible hosting provider.
+
+Official commercial operation requires an appropriate hosting plan and company authorization.
+
+The development prototype should remain clearly separate from an official company release.
+
+## 43. Deployment portability
+
+The application must run in Google AI Studio's preview environment and support export for independent deployment.
+
+Provide:
+
+- Complete source files.
+- Reproducible dependencies.
+- Documented environment variables.
+- Production build scripts.
+- Production startup scripts.
+- Firebase configuration documentation.
+- Firestore security rules.
+- Firestore indexes.
+- Database setup instructions.
+- Staff provisioning instructions.
+- Domain authorization instructions.
+- Backup and restoration procedures.
+
+Ensure the production deployment does not depend on AI Studio-specific temporary credentials or paths.
+
+Use serverless-compatible database access.
+
+Do not depend on persistent local filesystem writes for production data.
+
+Do not assume an AI Studio preview URL is suitable for official long-term operation.
+
+Use exact Firebase authorized domains during external deployment.
+
+Do not weaken Firebase authorization or expose administrative credentials to solve deployment problems.
+
+## 44. Testing infrastructure
+
+Configure:
+
+- TypeScript checking.
+- ESLint.
+- Vitest.
+- Integration tests.
+- Playwright.
+- axe-core.
+- GitHub Actions.
+
+Provide commands equivalent to:
+
+```bash
+pnpm install --frozen-lockfile
+pnpm lint
+pnpm typecheck
+pnpm test
+pnpm test:integration
+pnpm build
+pnpm test:e2e
+```
+
+Adapt commands accurately to the actual package manager and supported environment.
+
+Unit tests must cover:
+
+- Input schemas.
+- API response contracts.
+- Authentication helpers.
+- Authorization policies.
+- Status transitions.
+- Slug handling.
+- Search normalization.
+- Content validation.
+- Publication rules.
+- Revision conflict detection.
+- Error sanitization.
+- Idempotency logic.
+
+Integration tests must cover:
+
+- Database persistence.
+- Unauthorized access rejection.
+- Staff role restrictions.
+- Session lifecycle.
+- Enquiry submissions.
+- Application submissions.
+- Duplicate request handling.
+- Draft creation and editing.
+- Publishing.
+- Revision restoration.
+- Audit record creation.
+- Public/private content separation.
+- Rate limiting.
+- Production configuration failures.
+
+Use Firebase emulators for automated integration tests where available.
+
+Use Java 21 for emulator compatibility when required and supported.
+
+Never run destructive tests against a real production database.
+
+## 45. End-to-end verification
+
+Test the complete website using actual browser automation where available.
+
+Target Chromium, Firefox and WebKit.
+
+Verify:
+
+- Every public page loads.
+- Internal navigation works.
+- Browser refresh works.
+- Unknown routes return real 404 responses.
+- Slug detail pages work.
+- Desktop navigation works.
+- Mobile navigation works.
+- Filters function correctly.
+- Search returns appropriate results.
+- Galleries and diagrams are interactive.
+- Forms validate correctly.
+- Successful submissions persist.
+- Failed submissions report accurate errors.
+- Duplicate submissions are handled.
+- Google login is configured correctly.
+- Unauthorized users cannot enter the admin portal.
+- Editors cannot perform administrator-only actions.
+- Administrators can publish content.
+- Published content becomes visible publicly.
+- Unpublished content remains private.
+- Revision conflicts are handled.
+- Career applications respect vacancy status.
+- Accessibility interactions work.
+- Browser console contains no unexpected application errors.
+- No unresolved hydration mismatches exist.
+
+Actual Google OAuth completion may require a manually authorized test account.
+
+Do not fabricate successful OAuth test results.
+
+## 46. Visual verification
+
+Capture and inspect responsive screenshots at:
+
+- 360px.
+- 390px.
+- 768px.
+- 1024px.
+- 1440px.
+- 2560px.
+
+Verify representative public pages and administrator screens.
+
+Check for:
+
+- Text clipping.
+- Horizontal overflow.
+- Broken layouts.
+- Inconsistent spacing.
+- Poor contrast.
+- Overlapping elements.
+- Misaligned grids.
+- Improper image cropping.
+- Excessive empty space.
+- Crowded navigation.
+- Inconsistent typography.
+- Broken sticky elements.
+- Unusable mobile tables.
+- Visual instability.
+
+Do not merely generate screenshots without inspecting them.
+
+Refine the actual visual result until it matches the intended premium corporate identity.
+
+## 47. Development showcase
+
+Implement an internal design-system verification route.
+
+It should demonstrate:
+
+- Brand palette.
+- Typography hierarchy.
+- Buttons.
+- Cards.
+- Form controls.
+- Feedback states.
+- Responsive layouts.
+- Dialogs.
+- Geometric motifs.
+- Motion behavior.
+
+This route is for controlled development and testing.
+
+Do not expose it in the official public production release.
+
+## 48. Engineering documentation
+
+Maintain concise, accurate documentation.
+
+Required files:
+
+- README.md
+- docs/PROJECT_BLUEPRINT.md
+- docs/REQUIREMENTS.md
+- docs/ARCHITECTURE.md
+- docs/DESIGN_SYSTEM.md
+- docs/CONTENT_SOURCES.md
+- docs/ROADMAP.md
+- docs/PROGRESS.md
+- docs/VERIFICATION_REPORT.md
+
+Document:
+
+- Technology stack and exact versions.
+- Project architecture.
+- Application routes.
+- Component conventions.
+- Data models.
+- Authentication.
+- Authorization.
+- API contracts.
+- Firebase setup.
+- Security decisions.
+- Content provenance.
+- Preview behavior.
+- Testing instructions.
+- Deployment instructions.
+- Known limitations.
+- Remaining company approvals.
+
+Keep progress information current throughout implementation.
+
+If generation is interrupted, the next agent session must be able to identify completed functionality, unfinished requirements, known defects and the exact continuation point.
+
+## 49. Internal implementation stages
+
+Use the following stages internally:
+
+1. Engineering foundation.
+2. Design system and application shell.
+3. Flagship homepage.
+4. Corporate identity and ecosystem.
+5. Solutions and innovation.
+6. Backend infrastructure and authentication.
+7. Business workflows.
+8. CMS and editorial platform.
+9. Complete quality engineering.
+10. Deployment preparation and final verification.
+
+These are internal work units, not external milestone approval checkpoints.
+
+Continue through all stages without waiting for separate milestone prompts.
+
+Preserve working functionality as additional features are integrated.
+
+Run targeted tests during implementation to prevent accumulating defects.
+
+Perform the comprehensive independent-style regression suite once the integrated application is complete.
+
+## 50. Mandatory quality engineering protocol
+
+Once implementation is complete:
+
+1. Inspect the complete repository.
+2. Compare implemented features against every requirement.
+3. Run the application.
+4. Build the production application.
+5. Execute type checking.
+6. Execute linting.
+7. Execute automated tests.
+8. Inspect public and administrative pages.
+9. Exercise actual business workflows.
+10. Identify security and functional defects.
+11. Investigate underlying causes.
+12. Correct defects.
+13. Rebuild.
+14. Retest affected functionality.
+15. Execute the full regression suite.
+16. Inspect responsive behavior.
+17. Perform accessibility checks.
+18. Perform performance measurements.
+19. Review deployment compatibility.
+20. Produce the final verification report.
+
+Do not declare completion immediately after code generation.
+
+A successful build alone is insufficient.
+
+Never disable tests, suppress compiler errors, weaken security policies or replace real workflows with decorative placeholders to achieve a passing result.
+
+Do not hide unresolved failures.
+
+## 51. Feature scope boundaries
+
+The initial product includes all requirements in this specification.
+
+Do not independently add:
+
+- Student attendance management.
+- Examination systems.
+- Fee payments.
+- Payroll.
+- Learning management systems.
+- Live classrooms.
+- Student social networks.
+- AI chatbots.
+- Cryptocurrency.
+- Payment processing.
+- Complete school administration systems.
+
+The following remain optional future extensions:
+
+- Hindi localization.
+- Dark mode.
+- Heavy 3D educational experiences.
+- Downloadable approved corporate brochures.
+- Email notifications.
+- Direct media uploads.
+
+Do not sacrifice required functionality to implement optional features.
+
+## 52. Final acceptance criteria
+
+The application should satisfy:
+
+- Complete public route architecture.
+- Distinctive premium corporate design.
+- Responsive layouts.
+- Functional navigation.
+- Accurate content attribution.
+- Functional educational ecosystem directory.
+- Functional solutions catalog.
+- Interactive innovation showcase.
+- Functional search.
+- Functional publication system.
+- Functional secure administrator portal.
+- Real configured staff authentication.
+- Functional server-side authorization.
+- Enquiry and career workflows.
+- Secure persistent database integration.
+- Draft and published content separation.
+- Audited administrative mutations.
+- Production-safe environment configuration.
+- Accurate legal and preview disclosures.
+- No fabricated corporate claims.
+- No unauthorized data exposure.
+- No hardcoded secrets.
+- Zero unresolved critical defects.
+- Successful TypeScript checks.
+- Successful linting.
+- Successful production build.
+- Passing mandatory tests.
+- Verified responsive layouts.
+- Meaningful accessibility verification.
+- Documented performance results.
+- Portable deployment configuration.
+
+External approvals and unavailable credentials may remain genuine release blockers. They must not be disguised as completed functionality.
+
+Implement the full integration path even when external configuration is pending.
+
+Do not collect real personal information or officially publish the website before the necessary company approvals, privacy policies and hosting conditions are satisfied.
+
+## 53. Final implementation report
+
+Provide a comprehensive final report containing:
+
+### Product summary
+
+- Implemented features.
+- Public routes.
+- Administrator routes.
+- Backend APIs.
+- Database collections.
+- Major components.
+
+### Engineering statistics
+
+- Actual source file count.
+- Actual source lines of code, excluding dependencies and generated build output.
+- Dependency versions.
+- Production build size where measurable.
+
+### Verification results
+
+- Commands actually executed.
+- Exit codes.
+- Unit test counts.
+- Integration test counts.
+- Browser test counts.
+- Accessibility findings.
+- Performance measurements.
+- Responsive screenshot locations.
+- Security test results.
+
+### Defect resolution
+
+- Defects discovered.
+- Root causes.
+- Corrective changes.
+- Retest results.
+
+### Remaining configuration
+
+- Firebase credentials or permissions.
+- Authorized domains.
+- Company approvals.
+- Approved assets.
+- Privacy and legal requirements.
+- Hosting requirements.
+- Any unexecuted tests.
+
+### Final verdict
+
+Use separate statuses for:
+
+- Implementation completeness.
+- Local verification.
+- AI Studio preview.
+- Backend integration.
+- Production deployment readiness.
+- Official company publication readiness.
+
+Use PASS, PARTIAL, FAIL or NOT TESTED accurately.
+
+Do not claim execution, measurements, verification or successful deployment without actual evidence.
+
+## 54. Final directive
+
+Build the complete Stemfield Eduventures application.
+
+Make the website exceptionally refined, credible, responsive, accessible, secure and genuinely functional.
+
+Do not simplify the product into a landing page.
+
+Do not omit the backend or administrator functionality.
+
+Do not reduce visual quality to save code.
+
+Do not invent corporate information to fill empty sections.
+
+Do not stop after scaffolding.
+
+Do not stop after implementing the homepage.
+
+Continue through all required internal implementation stages, integrate the complete product, test it, correct defects and retest.
+
+Prioritize engineering quality and completeness over arbitrary source-code length restrictions.
+
+The final deliverable must be a coherent, maintainable, exportable full-stack application that can undergo independent review before official release.
+
+Begin implementation now.

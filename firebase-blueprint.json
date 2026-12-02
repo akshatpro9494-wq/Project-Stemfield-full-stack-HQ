@@ -1,0 +1,298 @@
+{
+  "entities": {
+    "StaffMember": {
+      "title": "StaffMember",
+      "description": "Authorized internal staff account with explicit role-based access control.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 254 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "role": { "type": "string", "enum": ["editor", "administrator"] },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "role", "active", "createdAt", "updatedAt"]
+    },
+    "ContentDraft": {
+      "title": "ContentDraft",
+      "description": "Editable draft record separated from public published snapshots.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "type": { "type": "string", "enum": ["institution", "solution", "project", "article", "event", "job", "page_section"] },
+        "slug": { "type": "string", "minLength": 1, "maxLength": 120, "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "summary": { "type": "string", "minLength": 1, "maxLength": 600 },
+        "status": { "type": "string", "enum": ["draft", "in_review", "published", "archived"] },
+        "approvalStatus": { "type": "string", "enum": ["unverified", "source_verified", "approved", "rejected"] },
+        "revision": { "type": "integer" },
+        "seoTitle": { "type": "string", "maxLength": 120 },
+        "seoDescription": { "type": "string", "maxLength": 320 },
+        "editorId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "type", "slug", "title", "summary", "status", "approvalStatus", "revision", "editorId", "createdAt", "updatedAt"]
+    },
+    "PublishedContent": {
+      "title": "PublishedContent",
+      "description": "Publicly readable published snapshot derived from an approved draft.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "type": { "type": "string", "enum": ["institution", "solution", "project", "article", "event", "job", "page_section"] },
+        "slug": { "type": "string", "minLength": 1, "maxLength": 120, "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "summary": { "type": "string", "minLength": 1, "maxLength": 600 },
+        "status": { "type": "string", "enum": ["published", "archived"] },
+        "approvalStatus": { "type": "string", "enum": ["source_verified", "approved"] },
+        "revision": { "type": "integer" },
+        "publishedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "type", "slug", "title", "summary", "status", "approvalStatus", "revision", "publishedAt"]
+    },
+    "ContentRevision": {
+      "title": "ContentRevision",
+      "description": "Immutable historical snapshot created on publication or restoration.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "contentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "revision": { "type": "integer" },
+        "actorId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "contentId", "revision", "actorId", "createdAt"]
+    },
+    "Institution": {
+      "title": "Institution",
+      "description": "Ecosystem institution or associated initiative profile.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "slug": { "type": "string", "minLength": 1, "maxLength": 120, "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "category": { "type": "string", "maxLength": 80 },
+        "legalEntity": { "type": "string", "maxLength": 180 },
+        "status": { "type": "string", "enum": ["draft", "published", "archived"] }
+      },
+      "required": ["id", "slug", "name", "category", "legalEntity", "status"]
+    },
+    "Solution": {
+      "title": "Solution",
+      "description": "Educational technology or institutional solution category.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "slug": { "type": "string", "minLength": 1, "maxLength": 120, "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "category": { "type": "string", "maxLength": 80 },
+        "status": { "type": "string", "enum": ["draft", "published", "archived"] }
+      },
+      "required": ["id", "slug", "title", "category", "status"]
+    },
+    "Project": {
+      "title": "Project",
+      "description": "Innovation showcase item or educational simulation module.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "slug": { "type": "string", "minLength": 1, "maxLength": 120, "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "category": { "type": "string", "maxLength": 80 },
+        "status": { "type": "string", "enum": ["draft", "published", "archived"] }
+      },
+      "required": ["id", "slug", "title", "category", "status"]
+    },
+    "Article": {
+      "title": "Article",
+      "description": "Published editorial article or corporate announcement.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "slug": { "type": "string", "minLength": 1, "maxLength": 120, "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "category": { "type": "string", "maxLength": 80 },
+        "status": { "type": "string", "enum": ["draft", "published", "archived"] }
+      },
+      "required": ["id", "slug", "title", "category", "status"]
+    },
+    "Event": {
+      "title": "Event",
+      "description": "Scheduled institutional event or conference record.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "slug": { "type": "string", "minLength": 1, "maxLength": 120, "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "eventState": { "type": "string", "enum": ["upcoming", "past", "cancelled"] },
+        "status": { "type": "string", "enum": ["draft", "published", "archived"] }
+      },
+      "required": ["id", "slug", "title", "eventState", "status"]
+    },
+    "JobVacancy": {
+      "title": "JobVacancy",
+      "description": "Approved career opportunity listing.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "slug": { "type": "string", "minLength": 1, "maxLength": 120, "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "department": { "type": "string", "maxLength": 80 },
+        "vacancyStatus": { "type": "string", "enum": ["draft", "open", "closed", "archived"] }
+      },
+      "required": ["id", "slug", "title", "department", "vacancyStatus"]
+    },
+    "Enquiry": {
+      "title": "Enquiry",
+      "description": "Private institutional or general enquiry submission.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "referenceCode": { "type": "string", "minLength": 6, "maxLength": 32 },
+        "contactName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "organization": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "email": { "type": "string", "format": "email", "maxLength": 254 },
+        "category": { "type": "string", "maxLength": 60 },
+        "status": { "type": "string", "enum": ["received", "under_review", "contacted", "resolved", "archived"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "referenceCode", "contactName", "organization", "email", "category", "status", "createdAt", "updatedAt"]
+    },
+    "JobApplication": {
+      "title": "JobApplication",
+      "description": "Private career application record tied to an open vacancy.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "referenceCode": { "type": "string", "minLength": 6, "maxLength": 32 },
+        "jobId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "applicantName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 254 },
+        "status": { "type": "string", "enum": ["submitted", "shortlisted", "interviewing", "closed", "archived"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "referenceCode", "jobId", "applicantName", "email", "status", "createdAt", "updatedAt"]
+    },
+    "MediaAsset": {
+      "title": "MediaAsset",
+      "description": "Versioned repository media asset with licensing and attribution metadata.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "path": { "type": "string", "maxLength": 300 },
+        "altText": { "type": "string", "maxLength": 300 },
+        "license": { "type": "string", "maxLength": 120 },
+        "usagePermission": { "type": "string", "maxLength": 180 }
+      },
+      "required": ["id", "path", "altText", "license", "usagePermission"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable operational audit entry for privileged actions.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "actorId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "action": { "type": "string", "maxLength": 80 },
+        "targetType": { "type": "string", "maxLength": 60 },
+        "targetId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "actorId", "action", "targetType", "targetId", "createdAt"]
+    },
+    "RateLimit": {
+      "title": "RateLimit",
+      "description": "Server-managed rate limiting counter.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "count": { "type": "integer" },
+        "windowStart": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "count", "windowStart"]
+    },
+    "SiteSettings": {
+      "title": "SiteSettings",
+      "description": "Governance and publication settings.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "companyApprovalMode": { "type": "string", "enum": ["preview_concept", "approved_production"] },
+        "liveFormsEnabled": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "companyApprovalMode", "liveFormsEnabled", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/staff/{uid}": {
+      "schema": { "$ref": "#/entities/StaffMember" },
+      "description": "Protected staff registry; server and administrators only."
+    },
+    "/contentDrafts/{draftId}": {
+      "schema": { "$ref": "#/entities/ContentDraft" },
+      "description": "Private editorial drafts accessible to authenticated editors and administrators."
+    },
+    "/publishedContent/{docId}": {
+      "schema": { "$ref": "#/entities/PublishedContent" },
+      "description": "Publicly readable published snapshots."
+    },
+    "/contentRevisions/{revisionId}": {
+      "schema": { "$ref": "#/entities/ContentRevision" },
+      "description": "Immutable content revision history for staff."
+    },
+    "/institutions/{institutionId}": {
+      "schema": { "$ref": "#/entities/Institution" },
+      "description": "Ecosystem institution records."
+    },
+    "/solutions/{solutionId}": {
+      "schema": { "$ref": "#/entities/Solution" },
+      "description": "Educational solutions catalog records."
+    },
+    "/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/Project" },
+      "description": "Innovation showcase records."
+    },
+    "/articles/{articleId}": {
+      "schema": { "$ref": "#/entities/Article" },
+      "description": "Editorial articles and announcements."
+    },
+    "/events/{eventId}": {
+      "schema": { "$ref": "#/entities/Event" },
+      "description": "Institutional events."
+    },
+    "/jobs/{jobId}": {
+      "schema": { "$ref": "#/entities/JobVacancy" },
+      "description": "Career vacancy records."
+    },
+    "/enquiries/{enquiryId}": {
+      "schema": { "$ref": "#/entities/Enquiry" },
+      "description": "Private enquiry submissions; administrator access only."
+    },
+    "/applications/{applicationId}": {
+      "schema": { "$ref": "#/entities/JobApplication" },
+      "description": "Private career applications; administrator access only."
+    },
+    "/media/{mediaId}": {
+      "schema": { "$ref": "#/entities/MediaAsset" },
+      "description": "Approved media manifest records."
+    },
+    "/auditLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Immutable administrative audit logs."
+    },
+    "/rateLimits/{limitId}": {
+      "schema": { "$ref": "#/entities/RateLimit" },
+      "description": "Server-only rate limiting counters."
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/SiteSettings" },
+      "description": "Site governance settings."
+    }
+  }
+}
