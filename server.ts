@@ -204,8 +204,8 @@ export async function createAppServer(options?: {
         const mod = await vite.ssrLoadModule('/src/entry-server.tsx');
         renderFn = mod.renderApp;
       } else {
-        const ssrEntryPath = resolveProjectPath('dist-ssr/entry-server.js');
-        const mod = await import(ssrEntryPath);
+        // Literal import lets Vercel's dependency tracer include the SSR bundle and its dependencies.
+        const mod = await import('./dist-ssr/entry-server.js');
         renderFn = mod.renderApp;
       }
 
