@@ -1,4 +1,4 @@
-import { ASSET_PROVENANCE_MANIFEST } from './assetManifest';
+import { ASSET_PROVENANCE_MANIFEST } from './assetManifest.js';
 import type {
   AuditLogEntry,
   ContentRecord,
@@ -13,7 +13,7 @@ import type {
   SiteSettings,
   SolutionProfile,
   StaffMember,
-} from '../types/domain';
+} from '../types/domain.js';
 
 export const SEED_MEDIA: MediaAsset[] = ASSET_PROVENANCE_MANIFEST.map((item) => ({
   id: item.id,

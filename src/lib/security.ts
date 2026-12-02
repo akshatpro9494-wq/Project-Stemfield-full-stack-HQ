@@ -1,4 +1,4 @@
-import type { ApiError, ApiSuccess } from '../types/domain';
+import type { ApiError, ApiSuccess } from '../types/domain.js';
 
 export function sanitizeHref(url: string | undefined): string {
   if (!url) return '#';

@@ -5,7 +5,7 @@ import type {
   StaffMember,
   StaffRole,
   VerificationStatus,
-} from '../types/domain';
+} from '../types/domain.js';
 
 const ENQUIRY_TRANSITIONS: Record<EnquiryStatus, EnquiryStatus[]> = {
   received: ['under_review', 'contacted', 'archived'],

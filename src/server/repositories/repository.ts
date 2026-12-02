@@ -13,7 +13,7 @@ import {
   SEED_REVISIONS,
   SEED_SETTINGS,
   SEED_SOLUTIONS,
-} from '../../content/seedData';
+} from '../../content/seedData.js';
 import {
   canModifyStaffMember,
   canTransitionApplicationStatus,
@@ -21,7 +21,7 @@ import {
   checkRevisionPrecondition,
   generateOpaqueReference,
   validatePublicationPreconditions,
-} from '../../lib/workflows';
+} from '../../lib/workflows.js';
 import type {
   ApplicationStatus,
   AuditLogEntry,
@@ -39,7 +39,7 @@ import type {
   SolutionProfile,
   StaffMember,
   StaffRole,
-} from '../../types/domain';
+} from '../../types/domain.js';
 
 export class DomainError extends Error {
   status: number;

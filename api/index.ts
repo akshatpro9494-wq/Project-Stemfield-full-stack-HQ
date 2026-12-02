@@ -1,6 +1,6 @@
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import type { Express } from 'express';
-import { createAppServer } from '../server';
+import { createAppServer } from '../server.js';
 
 let cachedAppPromise: Promise<Express> | null = null;
 

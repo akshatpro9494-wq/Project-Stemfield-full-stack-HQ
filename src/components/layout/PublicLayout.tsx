@@ -27,7 +27,7 @@ export function PublicLayout({ children }: { children: React.ReactNode }) {
             <p className="leading-snug">
               <span className="font-semibold text-[var(--sf-gold-on-dark)]">Concept Preview:</span>{' '}
               Verified campus media &amp; institutional data pending final corporate approval.{' '}
-              {!snapshot.settings.liveFormsEnabled && 'Live form collection disabled.'}
+              {!snapshot.settings.liveFormsEnabled && 'Live form collection disabled. Public concept only; do not submit personal information.'}
             </p>
             <Link
               to="/privacy"

@@ -5,8 +5,7 @@
   "outputDirectory": "dist",
   "functions": {
     "api/index.ts": {
-      "runtime": "nodejs22.x",
-      "includeFiles": "{dist/index.html,dist-ssr/**}"
+      "includeFiles": "{dist/index.html,dist-ssr/**,firebase-applet-config.json}"
     }
   },
   "rewrites": [
@@ -23,7 +22,7 @@
       "destination": "/api"
     },
     {
-      "source": "/((?!brand/|images/|assets/|favicon\\.ico|robots\\.txt|sitemap\\.xml|api/).*)",
+      "source": "/((?!brand/|images/|assets/|src/assets/|favicon\\.ico|robots\\.txt|sitemap\\.xml|api/).*)",
       "destination": "/api"
     }
   ]

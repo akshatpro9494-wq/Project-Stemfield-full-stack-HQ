@@ -4,11 +4,11 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import express, { type Request, type Response } from 'express';
-import { checkProductionConfiguration, validateServerEnv } from './src/schemas/env';
-import { renderSeoHeadTags } from './src/lib/seo';
-import { createApiRouter } from './src/server/routes/api';
-import { SessionService } from './src/server/auth/session';
-import { StemfieldRepository } from './src/server/repositories/repository';
+import { checkProductionConfiguration, validateServerEnv } from './src/schemas/env.js';
+import { renderSeoHeadTags } from './src/lib/seo.js';
+import { createApiRouter } from './src/server/routes/api.js';
+import { SessionService } from './src/server/auth/session.js';
+import { StemfieldRepository } from './src/server/repositories/repository.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -69,7 +69,7 @@ export async function createAppServer(options?: {
   app.disable('x-powered-by');
   app.set('trust proxy', 1);
 
-  const isProd = process.env.NODE_ENV === 'production' && !options?.disableVite;
+  const isProd = (options?.envOverrides?.NODE_ENV ?? process.env.NODE_ENV) === 'production' && !options?.disableVite;
   const forceNoIndexEnv =
     env.APP_ENV !== 'production' || env.COMPANY_APPROVAL_MODE !== 'approved_production';
 
@@ -90,6 +90,17 @@ export async function createAppServer(options?: {
   });
 
   app.use(express.json({ limit: '256kb' }));
+
+  // Public concept deployments must not accept personal data or allow shared demo state changes.
+  if (process.env.PUBLIC_DEMO_READ_ONLY === 'true') {
+    app.use('/api', (req, res, next) => {
+      if (req.method !== 'GET' && req.method !== 'HEAD' && req.method !== 'OPTIONS') {
+        res.status(403).json({ success: false, error: { code: 'PUBLIC_DEMO_READ_ONLY', message: 'This public concept is read-only. Live submissions and administrative changes are disabled.' } });
+        return;
+      }
+      next();
+    });
+  }
 
   // Mount API routes
   app.use('/api', createApiRouter(env, repo, sessionService));

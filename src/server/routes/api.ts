@@ -1,7 +1,7 @@
 import crypto from 'node:crypto';
 import express, { type Request, type Response } from 'express';
-import { createErrorResponse, createSuccessResponse, sanitizeServerError } from '../../lib/security';
-import { searchPublicContent } from '../../lib/search';
+import { createErrorResponse, createSuccessResponse, sanitizeServerError } from '../../lib/security.js';
+import { searchPublicContent } from '../../lib/search.js';
 import {
   ApplicationSubmissionSchema,
   ApplicationUpdateSchema,
@@ -16,8 +16,8 @@ import {
   StaffCreateSchema,
   StaffUpdateSchema,
   VacancyCreateSchema,
-} from '../../schemas/validation';
-import type { ServerEnv } from '../../schemas/env';
+} from '../../schemas/validation.js';
+import type { ServerEnv } from '../../schemas/env.js';
 import {
   clearSessionCookieHeader,
   createAuthMiddleware,
@@ -28,9 +28,9 @@ import {
   setSessionCookieHeader,
   verifyCsrfMutation,
   type AuthenticatedRequest,
-} from '../auth/session';
-import { getFirebaseClientConfig, verifyFirebaseIdToken } from '../firebaseAdmin';
-import { DomainError, type StemfieldRepository } from '../repositories/repository';
+} from '../auth/session.js';
+import { getFirebaseClientConfig, verifyFirebaseIdToken } from '../firebaseAdmin.js';
+import { DomainError, type StemfieldRepository } from '../repositories/repository.js';
 
 export function createApiRouter(
   env: ServerEnv,
@@ -235,8 +235,8 @@ export function createApiRouter(
           {
             authenticated: false,
             staff: null,
-            demoLoginAvailable: env.APP_ENV !== 'production',
-            firstAdminProvisioningRequired: !repo.hasAnyActiveAdmin(),
+            demoLoginAvailable: env.APP_ENV !== 'production' && process.env.PUBLIC_DEMO_READ_ONLY !== 'true',
+            firstAdminProvisioningRequired: process.env.PUBLIC_DEMO_READ_ONLY !== 'true' && !repo.hasAnyActiveAdmin(),
           },
           req.requestId!
         )
@@ -250,8 +250,8 @@ export function createApiRouter(
           {
             authenticated: false,
             staff: null,
-            demoLoginAvailable: env.APP_ENV !== 'production',
-            firstAdminProvisioningRequired: !repo.hasAnyActiveAdmin(),
+            demoLoginAvailable: env.APP_ENV !== 'production' && process.env.PUBLIC_DEMO_READ_ONLY !== 'true',
+            firstAdminProvisioningRequired: process.env.PUBLIC_DEMO_READ_ONLY !== 'true' && !repo.hasAnyActiveAdmin(),
           },
           req.requestId!
         )
@@ -264,8 +264,8 @@ export function createApiRouter(
           authenticated: true,
           isDemoSession: payload.isDemoSession,
           staff,
-          demoLoginAvailable: env.APP_ENV !== 'production',
-          firstAdminProvisioningRequired: !repo.hasAnyActiveAdmin(),
+          demoLoginAvailable: env.APP_ENV !== 'production' && process.env.PUBLIC_DEMO_READ_ONLY !== 'true',
+          firstAdminProvisioningRequired: process.env.PUBLIC_DEMO_READ_ONLY !== 'true' && !repo.hasAnyActiveAdmin(),
         },
         req.requestId!
       )

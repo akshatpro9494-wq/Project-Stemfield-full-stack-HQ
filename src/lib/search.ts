@@ -5,7 +5,7 @@ import type {
   JobVacancy,
   SearchResultItem,
   SolutionProfile,
-} from '../types/domain';
+} from '../types/domain.js';
 
 export function normalizeSearchQuery(rawQuery: string): string {
   return rawQuery

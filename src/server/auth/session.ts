@@ -1,9 +1,9 @@
 import crypto from 'node:crypto';
 import type { NextFunction, Request, Response } from 'express';
-import { createErrorResponse } from '../../lib/security';
-import { hasCapability, type AdminCapability } from '../../lib/workflows';
-import type { StaffMember, StaffRole } from '../../types/domain';
-import type { StemfieldRepository } from '../repositories/repository';
+import { createErrorResponse } from '../../lib/security.js';
+import { hasCapability, type AdminCapability } from '../../lib/workflows.js';
+import type { StaffMember, StaffRole } from '../../types/domain.js';
+import type { StemfieldRepository } from '../repositories/repository.js';
 
 export const SESSION_COOKIE_NAME = 'stemfield_session';
 const SESSION_TTL_MS = 1000 * 60 * 60 * 8; // 8 hours
