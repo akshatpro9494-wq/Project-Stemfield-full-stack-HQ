@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { getApp, getApps, initializeApp, cert, type App } from 'firebase-admin/app';
-import { getAuth, type DecodedIdToken } from 'firebase-admin/auth';
+import type { DecodedIdToken } from 'firebase-admin/auth';
 import { getFirestore, type Firestore } from 'firebase-admin/firestore';
 
 interface FirebaseAppletConfig {
@@ -65,6 +65,7 @@ export async function verifyFirebaseIdToken(
       publicMessage: 'Firebase authentication is not configured on this server.',
     });
   }
+  const { getAuth } = await import('firebase-admin/auth');
   return getAuth(app).verifyIdToken(idToken, false);
 }
 
