@@ -35,6 +35,10 @@ export default defineConfig(() => {
         '@': path.resolve(projectDir, '.'),
       },
     },
+    ssr: {
+      // Bundle React Router's conditional exports so Vercel's function tracer cannot omit its runtime branch.
+      noExternal: ['react-router', 'react-router-dom'],
+    },
     server: {
       // HMR is disabled in AI Studio via DISABLE_HMR env var.
       // Do not modify—file watching is disabled to prevent flickering during agent edits.
