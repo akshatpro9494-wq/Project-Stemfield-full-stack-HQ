@@ -54,7 +54,7 @@ export async function createAppServer(options?: {
   }
 
   // The current repository is process-local. Never accept official data until durable storage exists.
-  if (env.APP_ENV === 'production' || env.LIVE_FORMS_ENABLED) {
+  if (['production'].includes(env.APP_ENV) || env.LIVE_FORMS_ENABLED) {
     throw new Error('Official production writes require a durable repository and verified bot protection; not yet implemented.');
   }
 
@@ -223,7 +223,7 @@ export async function createAppServer(options?: {
       } else {
         // Literal import lets Vercel's dependency tracer include the SSR bundle and its dependencies.
         const mod = await import('./dist-ssr/entry-server.js');
-        renderFn = mod.renderApp;
+        renderFn = mod.renderApp as typeof renderFn;
       }
 
       const snapshot = repo.getPublicSnapshot();
